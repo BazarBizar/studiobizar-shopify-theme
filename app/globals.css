@@ -42,7 +42,7 @@
   --color-dark-wood: #302f2d; /* [figma] warm near-black, body copy + dark pages */
   --color-black-olive: #41473e; /* [figma] footer ground                           */
   --color-charcoal-blue: #47515c; /* [figma] cool accent ground                      */
-  --color-deep-mocha: #4a3c3f; /* [figma] oxblood ground, Contact + Designers     */
+  --color-deep-mocha: #521011; /* [figma] oxblood ground, desktop Contact + Designers (phones: #4a3c3f, below) */
   --color-off-black: #1d1d1b; /* [figma] true black, Gallery + Project detail    */
 
   /* Named in the brief but absent from all 14 designs. Confirm before use. */
@@ -316,6 +316,15 @@
   --sb-primary-foreground: var(--color-deep-mocha);
 }
 
+/* The 393px Contact frame uses a greyer mocha (#4A3C3F) than the 1728px ones (#521011). */
+@media (max-width: 749px) {
+  [data-surface="mocha"] {
+    --sb-background: #4a3c3f;
+    --sb-surface: #4a3c3f;
+    --sb-primary-foreground: #4a3c3f;
+  }
+}
+
 [data-surface="blue"] {
   --sb-background: var(--color-charcoal-blue);
   --sb-surface: var(--color-charcoal-blue);
@@ -354,6 +363,11 @@
     font-size: var(--fs-body);
     line-height: var(--sb-lh);
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Figma sets H1 (36/700) in "Title Case". A section's own text-transform choice (sb-design.css) outranks this. */
+  .text-h1 {
+    text-transform: capitalize;
   }
 
   h1,

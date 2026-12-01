@@ -27,13 +27,13 @@ export function ContactDetails({
     <div className={cn(className, "grid gap-16 lg:grid-cols-2 lg:gap-24")}>
       <div>
         <h2 className="sr-only">How to reach us</h2>
-        <dl className="flex flex-col gap-8">
+        <dl className="flex flex-col gap-[25px] sm:gap-8">
           {channels.map((channel) => {
             const href = channelHref(channel.linkType, channel.value, channel.linkUrl);
             return (
-              <div key={channel.handle} className="grid gap-1 sm:grid-cols-[14rem_1fr] sm:gap-4">
+              <div key={channel.handle} className="grid grid-cols-[7.125rem_1fr] gap-4 sm:grid-cols-[14rem_1fr]">
                 <dt className="text-h3">{channel.label}</dt>
-                <dd className="text-body">
+                <dd className="text-body max-sm:text-caption">
                   {href ? (
                     <a
                       href={href}

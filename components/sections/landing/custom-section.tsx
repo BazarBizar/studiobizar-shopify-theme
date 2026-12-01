@@ -220,7 +220,7 @@ function blockContent(
 
     case "eyebrow":
       return block.settings.eyebrow.trim() ? (
-        <p className="text-tertiary uppercase tracking-[0.08em] opacity-80">{block.settings.eyebrow}</p>
+        <p className="text-tertiary uppercase opacity-80">{block.settings.eyebrow}</p>
       ) : null;
 
     case "text": {
@@ -370,7 +370,7 @@ function blockContent(
             “{s.quote.trim()}”
           </blockquote>
           {(s.author.trim() || s.role.trim()) && (
-            <figcaption className="text-tertiary mt-4 uppercase tracking-[0.08em]">
+            <figcaption className="text-tertiary mt-4 uppercase">
               {s.author.trim()}
               {s.author.trim() && s.role.trim() && <span className="text-muted"> — </span>}
               {s.role.trim() && <span className="text-muted">{s.role}</span>}

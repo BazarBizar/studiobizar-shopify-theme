@@ -151,7 +151,7 @@ export function ContactForm({ inquiryTypes }: { inquiryTypes: string[] }) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="text-button h-12 w-full max-w-[20rem] border border-foreground uppercase tracking-[0.08em] transition-colors hover:bg-foreground hover:text-background disabled:opacity-40"
+        className="text-button h-7 w-full sm:h-[1.9375rem] border border-foreground uppercase transition-colors hover:bg-foreground hover:text-background disabled:opacity-40"
       >
         {isSubmitting ? texts["contact.sending"] : texts["contact.send"]}
       </button>

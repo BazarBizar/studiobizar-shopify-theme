@@ -85,9 +85,9 @@ function ProjectJsonLd({ project }: { project: Project }) {
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-secondary text-muted lowercase">{label}</dt>
+      <dt className="text-h4 uppercase">{label}</dt>
       {/* Collaborators arrive as a multi-line field; each credit gets its own line. */}
-      <dd className="text-secondary mt-1 whitespace-pre-line">{value}</dd>
+      <dd className="text-secondary mt-1 whitespace-pre-line italic">{value}</dd>
     </div>
   );
 }

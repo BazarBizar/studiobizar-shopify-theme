@@ -158,7 +158,7 @@ export function InquiryForm() {
       <button
         type="submit"
         disabled={isSubmitting || items.length === 0}
-        className="text-button h-12 w-full max-w-[20rem] border border-foreground uppercase tracking-[0.08em] transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40"
+        className="text-button h-7 w-full max-w-[20rem] sm:h-[1.9375rem] border border-foreground uppercase transition-colors hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40"
       >
         {isSubmitting ? texts["inquiry.sending"] : texts["inquiry.send"]}
       </button>

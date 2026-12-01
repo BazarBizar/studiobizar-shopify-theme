@@ -184,7 +184,7 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
                           })}
                         </p>
                       </div>
-                      <p className="text-tertiary mt-1 text-muted uppercase tracking-[0.06em]">
+                      <p className="text-tertiary mt-1 text-muted uppercase">
                         {inquiry.status}
                       </p>
                       <ul className="mt-4 flex flex-col gap-1">
@@ -237,19 +237,19 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
               ) : (
                 <dl className="flex flex-col gap-4">
                   <div>
-                    <dt className="text-tertiary text-muted uppercase tracking-[0.06em]">Name</dt>
+                    <dt className="text-tertiary text-muted uppercase">Name</dt>
                     <dd className="text-secondary mt-1">
                       {[customer?.firstName, customer?.lastName].filter(Boolean).join(" ") || "—"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-tertiary text-muted uppercase tracking-[0.06em]">Email</dt>
+                    <dt className="text-tertiary text-muted uppercase">Email</dt>
                     <dd className="text-secondary mt-1">
                       {customer?.emailAddress?.emailAddress ?? session.email ?? "—"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-tertiary text-muted uppercase tracking-[0.06em]">Phone</dt>
+                    <dt className="text-tertiary text-muted uppercase">Phone</dt>
                     <dd className="text-secondary mt-1">{customer?.phoneNumber?.phoneNumber ?? "—"}</dd>
                   </div>
                 </dl>

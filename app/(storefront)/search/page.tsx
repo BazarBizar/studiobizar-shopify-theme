@@ -47,7 +47,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
               placeholder="Search products"
               className="text-body w-full bg-transparent placeholder:text-muted focus:outline-none"
             />
-            <button type="submit" className="text-button shrink-0 uppercase tracking-[0.06em]">
+            <button type="submit" className="text-button shrink-0 uppercase">
               Search
             </button>
           </div>

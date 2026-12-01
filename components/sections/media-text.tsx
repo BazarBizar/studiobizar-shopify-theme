@@ -106,7 +106,7 @@ export function MediaText({
           </figure>
         )}
 
-        <div className="max-w-[34rem]">
+        <div className="max-w-[35.5625rem]">
           {eyebrow && <p className="text-tertiary text-muted mb-3 uppercase">{eyebrow}</p>}
           <h2 className="text-h2">{title}</h2>
           {html && (

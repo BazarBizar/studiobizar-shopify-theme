@@ -40,7 +40,7 @@ export function LocationList({
 
             <div className="mt-5">
               {location.kind && (
-                <p className="text-tertiary text-muted uppercase tracking-[0.06em]">{location.kind}</p>
+                <p className="text-tertiary text-muted uppercase">{location.kind}</p>
               )}
               <Heading className="text-h3 mt-1">{location.name}</Heading>
 
@@ -80,7 +80,7 @@ export function LocationList({
                   href={location.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-button sb-underline mt-4 inline-block uppercase tracking-[0.06em]"
+                  className="text-button sb-underline mt-4 inline-block uppercase"
                 >
                   View on map
                 </a>

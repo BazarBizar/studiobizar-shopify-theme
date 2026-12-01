@@ -63,7 +63,7 @@ export function NewsletterForm({ inputId = "newsletter-email", className }: { in
         <button
           type="submit"
           disabled={status === "sending"}
-          className="text-secondary shrink-0 transition-opacity hover:opacity-70 disabled:opacity-50"
+          className="text-secondary shrink-0 italic transition-opacity hover:opacity-70 disabled:opacity-50"
         >
           {status === "sending" ? texts["newsletter.sending"] : texts["newsletter.submit"]}
         </button>

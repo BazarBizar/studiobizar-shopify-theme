@@ -41,7 +41,7 @@ export default async function OurArtisansPage() {
         <h1 className="text-h1">{page?.title ?? "Our Artisans"}</h1>
 
         {story && (
-          <div className="sb-prose mt-10 max-w-[44rem]" dangerouslySetInnerHTML={{ __html: story }} />
+          <div className="sb-prose mt-10 max-w-[35.5625rem]" dangerouslySetInnerHTML={{ __html: story }} />
         )}
       </Container>
 

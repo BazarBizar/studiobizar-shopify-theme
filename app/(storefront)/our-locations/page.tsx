@@ -38,7 +38,7 @@ export default async function OurLocationsPage() {
       <Container className="pt-12 pb-section">
         <h1 className="text-h1">{page?.title ?? "Our Locations"}</h1>
         {intro && (
-          <div className="sb-prose mt-10 max-w-[44rem]" dangerouslySetInnerHTML={{ __html: intro }} />
+          <div className="sb-prose mt-10 max-w-[35.5625rem]" dangerouslySetInnerHTML={{ __html: intro }} />
         )}
 
         {locations.length === 0 ? (

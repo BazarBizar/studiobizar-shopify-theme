@@ -110,7 +110,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   return (
     <PageShell surface="light">
       {/* Hero — the design lays a 128px wordmark over a full-bleed image. */}
-      <section data-surface="dark" className="relative isolate flex min-h-[32rem] items-center justify-center overflow-hidden lg:min-h-[44rem]">
+      <section data-surface="dark" className="relative isolate flex min-h-[32rem] items-center justify-center overflow-hidden lg:min-h-[64.6vw]">
         {collection.heroImage && (
           <Image
             src={cdnImage(collection.heroImage.url)}
@@ -131,7 +131,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
             className="h-auto w-[min(60vw,38rem)] object-contain"
           />
         ) : (
-          <h1 className="text-display-lg px-gutter text-center leading-none tracking-[0.02em] text-foreground uppercase">
+          <h1 className="text-display-lg px-gutter text-center leading-none text-foreground uppercase">
             {wordmark}
           </h1>
         )}

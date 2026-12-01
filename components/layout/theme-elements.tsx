@@ -133,7 +133,7 @@ export function ThemeElementView({
       const title = String(s.title ?? "").trim();
       return (
         <nav aria-label={title || "Menu"}>
-          {title ? <h2 className="text-h4 mb-4 uppercase tracking-[0.06em]">{title}</h2> : null}
+          {title ? <h2 className="text-h4 mb-4 uppercase">{title}</h2> : null}
           <ul
             className={cn("flex", column ? "flex-col gap-3" : "flex-wrap items-center gap-y-2")}
             style={column ? undefined : { columnGap: `${Number(s.linkGap ?? 36)}px` }}

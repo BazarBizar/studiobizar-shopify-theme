@@ -45,7 +45,7 @@ export function ProjectCard({
 
         <h2 className={`mt-3 ${large ? "text-h2" : "text-h3"}`}>{project.title}</h2>
         {project.location && (
-          <p className="text-secondary mt-1 text-muted">{project.location}</p>
+          <p className="text-secondary mt-1 text-muted italic">{project.location}</p>
         )}
       </Link>
     </article>

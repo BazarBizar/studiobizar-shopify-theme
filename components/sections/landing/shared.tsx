@@ -137,7 +137,7 @@ export function Buttons({
 /** The small uppercase line above a heading. */
 export function Eyebrow({ children, className }: { children?: string; className?: string }) {
   if (!children?.trim()) return null;
-  return <p className={cn("text-tertiary mb-3 uppercase tracking-[0.08em] opacity-80", className)}>{children}</p>;
+  return <p className={cn("text-tertiary mb-3 uppercase opacity-80", className)}>{children}</p>;
 }
 
 /** A section's own heading and intro, above its content. */

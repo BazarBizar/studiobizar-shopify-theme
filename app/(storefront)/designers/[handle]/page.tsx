@@ -109,7 +109,8 @@ export default async function DesignerPage({ params }: PageProps<"/designers/[ha
       <DesignerJsonLd designer={designer} />
 
       <Container className="pt-12 pb-section">
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+        {/* Figma (1728): portrait 619px wide at x191, text 569px wide at x932, the text block centred on the portrait. */}
+        <div className="grid items-start gap-12 lg:grid-cols-[35.82vw_1fr] lg:items-center lg:gap-x-[7.06vw] lg:pl-[calc(11.05vw-20px)]">
           {designer.portrait && (
             <figure className="relative aspect-[619/728] w-full overflow-hidden bg-foreground/10">
               <Image
@@ -123,7 +124,7 @@ export default async function DesignerPage({ params }: PageProps<"/designers/[ha
             </figure>
           )}
 
-          <div className="max-w-[34rem]">
+          <div className="max-w-[35.5625rem]">
             <h1 className="text-h2">{designer.name}</h1>
             {designer.studio && designer.studio !== designer.name && (
               <p className="text-secondary mt-1 text-muted">{designer.studio}</p>
@@ -154,10 +155,13 @@ export default async function DesignerPage({ params }: PageProps<"/designers/[ha
       </Container>
 
       {products.length > 0 && (
-        <Container className="pb-section">
-          <h2 className="text-h2 mb-8">Designed by {designer.name}</h2>
-          <ProductCardGrid products={products} />
-        </Container>
+        // Figma: the designer's pieces sit on a light band (earth, dark text), full-bleed.
+        <section data-surface="light" className="bg-background text-foreground">
+          <Container className="pt-[34px] pb-10">
+            <h2 className="text-h2 mb-[25px]">Designed by {designer.name}</h2>
+            <ProductCardGrid products={products} />
+          </Container>
+        </section>
       )}
 
       {collections.length > 0 && (

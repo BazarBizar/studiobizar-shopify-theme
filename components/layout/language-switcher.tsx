@@ -18,7 +18,7 @@ export function LanguageSwitcher() {
   return (
     <details className="group relative">
       <summary
-        className="flex cursor-pointer list-none items-center gap-1 text-micro tracking-[0.08em] uppercase opacity-80 transition-opacity hover:opacity-100 marker:content-none"
+        className="flex cursor-pointer list-none items-center gap-1 text-micro uppercase opacity-80 transition-opacity hover:opacity-100 marker:content-none"
         aria-label="Language: English"
       >
         EN

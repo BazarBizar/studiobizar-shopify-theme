@@ -107,7 +107,7 @@ export function ProductCard({
           )}
 
           {tag && (
-            <span className="text-tertiary absolute top-[0.875rem] left-[0.875rem] uppercase">
+            <span className="absolute top-[0.875rem] left-[0.875rem] text-[0.75rem] leading-none font-semibold uppercase">
               {tag}
             </span>
           )}

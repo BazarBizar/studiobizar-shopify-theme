@@ -38,7 +38,7 @@ export async function ThemeFooter({
   surface: Surface;
   preview?: boolean;
 }) {
-  const footer = { ...content.footer, style: { ...content.footer.style, mobileColumns: "grouped" as const } }; // TEMP-TEST
+  const footer = content.footer;
   const data = await loadThemeData(content, footerMenus(footer));
   const { style: designVars, attrs: designAttrs } = designStyle(footer.style.design);
   const top = responsivePadding(footer.style.paddingTop, "top");
@@ -85,7 +85,7 @@ export async function ThemeFooter({
         <div {...top.attrs} {...bottomPad.attrs} style={{ ...top.style, ...bottomPad.style } as React.CSSProperties} className="pt-12 pb-4">
           <div
             className={cn(
-              "grid gap-x-4 gap-y-12 lg:gap-x-[var(--sb-col-gap)] lg:[grid-template-columns:var(--sb-cols)]",
+              "grid gap-x-2 gap-y-12 lg:gap-x-[var(--sb-col-gap)] lg:[grid-template-columns:var(--sb-cols)]",
               footer.style.mobileColumns === "two" ? "grid-cols-2" : footer.style.mobileColumns === "grouped" ? "grid-cols-3" : "grid-cols-1",
             )}
           >
@@ -107,7 +107,7 @@ export async function ThemeFooter({
 
           <div
             className={cn(
-              "text-caption mt-4 flex flex-col",
+              "text-caption mt-4 flex flex-col italic",
               footer.style.mobileColumns === "grouped" && "max-sm:items-center max-sm:text-center",
               centred ? "sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center" : "sm:flex-row sm:items-center sm:justify-between",
             )}

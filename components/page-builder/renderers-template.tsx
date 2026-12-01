@@ -186,7 +186,7 @@ const productMain = renderer<"product_main", Awaited<ReturnType<typeof loadProdu
       switch (block.type) {
         case "breadcrumb":
           return (
-            <nav key={block.id} aria-label="Breadcrumb" className="text-tertiary font-medium tracking-[0.02em] text-muted uppercase">
+            <nav key={block.id} aria-label="Breadcrumb" className="text-button uppercase">
               <Link href="/shop" className="sb-underline">
                 products
               </Link>
@@ -228,8 +228,8 @@ const productMain = renderer<"product_main", Awaited<ReturnType<typeof loadProdu
           return specs.length > 0 ? (
             <dl key={block.id} className="mt-12 flex flex-col gap-3">
               {specs.map((spec) => (
-                <div key={spec.label} className="grid grid-cols-[10rem_1fr] gap-4">
-                  <dt className="text-h4">{spec.label}</dt>
+                <div key={spec.label} className="grid grid-cols-[8.8125rem_1fr] gap-4">
+                  <dt className="text-secondary">{spec.label}</dt>
                   <dd className="text-tertiary">{spec.value}</dd>
                 </div>
               ))}
@@ -237,7 +237,7 @@ const productMain = renderer<"product_main", Awaited<ReturnType<typeof loadProdu
           ) : null;
         case "price":
           return (
-            <p key={block.id} className="text-h4 mt-10 border-t border-border pt-10 italic">
+            <p key={block.id} className="text-secondary mt-10 border-t border-border pt-10 italic">
               {texts["product.priceOnRequest"]}
             </p>
           );
@@ -444,7 +444,7 @@ const productRecommendations = renderer<"product_recommendations", Awaited<Retur
  * -------------------------------------------------------------------------- */
 
 const HERO_HEIGHT = {
-  standard: "min-h-[32rem] lg:min-h-[44rem]",
+  standard: "min-h-[32rem] lg:min-h-[64.6vw]",
   short: "min-h-[20rem] lg:min-h-[28rem]",
   screen: "min-h-svh",
 } as const;
@@ -480,7 +480,7 @@ const collectionHero = renderer<"collection_hero", null>({
           />
         ) : (
           <h1
-            className={`${s.nameSize === "display" ? "text-display" : s.nameSize === "h1" ? "text-h1" : "text-display-lg"} px-gutter text-center leading-none tracking-[0.02em] text-foreground uppercase`}
+            className={`${s.nameSize === "display" ? "text-display" : s.nameSize === "h1" ? "text-h1" : "text-display-lg"} px-gutter text-center leading-none text-foreground uppercase`}
             style={s.nameColor ? { color: s.nameColor } : undefined}
           >
             {wordmark}
@@ -830,7 +830,7 @@ const designerProfile = renderer<"designer_profile", Awaited<ReturnType<typeof l
             </figure>
           )}
 
-          <div className="max-w-[34rem]">
+          <div className="max-w-[35.5625rem]">
             <h1 className={headingLook(s, "text-h2").className} style={headingLook(s, "text-h2").style}>
               {designer.name}
             </h1>
@@ -869,14 +869,16 @@ const designerProducts = renderer<"designer_products", Awaited<ReturnType<typeof
     if (!data) return null;
     if (data.products.length === 0) return <Absent preview={preview}>Pieces by the designer — none of their collections has products yet.</Absent>;
     return (
-      <Container className="pb-section">
-        <h2 className={`${headingLook(s, "text-h2").className} mb-8`} style={headingLook(s, "text-h2").style}>
-          {pick(s.title, `Designed by ${data.designer.name}`)}
-        </h2>
-        <Look s={s}>
-          <ProductCardGrid products={data.products} />
-        </Look>
-      </Container>
+      <section data-surface="light" className="bg-background text-foreground">
+        <Container className="pt-[34px] pb-10">
+          <h2 className={`${headingLook(s, "text-h2").className} mb-[25px]`} style={headingLook(s, "text-h2").style}>
+            {pick(s.title, `Designed by ${data.designer.name}`)}
+          </h2>
+          <Look s={s}>
+            <ProductCardGrid products={data.products} />
+          </Look>
+        </Container>
+      </section>
     );
   },
 });
@@ -1059,7 +1061,7 @@ const searchMain = renderer<"search_main", Awaited<ReturnType<typeof loadSearch>
               placeholder={pick(s.placeholder, "Search products")}
               className="text-body w-full bg-transparent placeholder:text-muted focus:outline-none"
             />
-            <button type="submit" className="text-button shrink-0 uppercase tracking-[0.06em]">
+            <button type="submit" className="text-button shrink-0 uppercase">
               {pick(s.button, "Search")}
             </button>
           </div>

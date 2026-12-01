@@ -37,7 +37,7 @@ export default async function CareMaintenancePage() {
         <h1 className="text-h1">{page?.title ?? "Care & Maintenance"}</h1>
 
         {intro && (
-          <div className="sb-prose mt-10 max-w-[44rem]" dangerouslySetInnerHTML={{ __html: intro }} />
+          <div className="sb-prose mt-10 max-w-[35.5625rem]" dangerouslySetInnerHTML={{ __html: intro }} />
         )}
       </Container>
 

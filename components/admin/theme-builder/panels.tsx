@@ -828,6 +828,26 @@ export function HeaderPanel({ edits }: { edits: Edits }) {
           placeholder="20"
           onChange={(next) => setStyle("paddingY", next ?? {})}
         />
+        <ResponsiveSlider
+          label="Space above only (overrides the above)"
+          unit="px"
+          min={0}
+          max={120}
+          step={1}
+          value={header.style.paddingTop ?? {}}
+          placeholder="same"
+          onChange={(next) => setStyle("paddingTop", next ?? {})}
+        />
+        <ResponsiveSlider
+          label="Space below only (overrides the above)"
+          unit="px"
+          min={0}
+          max={120}
+          step={1}
+          value={header.style.paddingBottom ?? {}}
+          placeholder="same"
+          onChange={(next) => setStyle("paddingBottom", next ?? {})}
+        />
         <Slider
           label="Space between elements"
           unit="px"

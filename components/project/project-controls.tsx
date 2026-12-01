@@ -36,7 +36,7 @@ export function ProjectControls({ counts }: { counts: Record<string, number> }) 
             type="button"
             onClick={() => setCategory(null)}
             aria-pressed={!category}
-            className={cn("text-secondary sb-underline lowercase", !category && "font-medium")}
+            className={cn("text-h4 sb-underline uppercase", !category && "underline underline-offset-4")}
           >
             all <span className="text-muted tabular-nums">{total}</span>
           </button>
@@ -48,8 +48,8 @@ export function ProjectControls({ counts }: { counts: Record<string, number> }) 
               onClick={() => setCategory(item)}
               aria-pressed={category === item}
               className={cn(
-                "text-secondary sb-underline lowercase",
-                category === item && "font-medium",
+                "text-h4 sb-underline uppercase",
+                category === item && "underline underline-offset-4",
               )}
             >
               {item.toLowerCase()}{" "}
@@ -60,7 +60,7 @@ export function ProjectControls({ counts }: { counts: Record<string, number> }) 
       </ul>
 
       <div className="flex items-center justify-end gap-4 border-t border-border pt-4">
-        <span className="text-secondary">view:</span>
+        <span className="text-h4 uppercase">view:</span>
         {VIEWS.map((option) => (
           <button
             key={option}
@@ -69,8 +69,8 @@ export function ProjectControls({ counts }: { counts: Record<string, number> }) 
             aria-pressed={view === option}
             aria-label={option === "l" ? "Large, one per row" : "Medium, three per row"}
             className={cn(
-              "text-secondary sb-underline uppercase",
-              view === option ? "font-medium" : "opacity-60",
+              "text-h4 sb-underline uppercase",
+              view === option ? "underline underline-offset-4" : "opacity-60",
             )}
           >
             {option}

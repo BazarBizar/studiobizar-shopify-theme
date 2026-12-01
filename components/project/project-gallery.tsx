@@ -59,7 +59,7 @@ export function ProjectGallery({ images, title }: { images: CaptionedImage[]; ti
               loop
               muted={muted}
               playsInline
-              className="absolute inset-x-0 inset-y-8 h-[calc(100%-4rem)] w-full object-contain sm:inset-y-9"
+              className="absolute inset-x-0 top-8 h-[calc(100%-6rem)] w-full object-contain sm:top-[41px] sm:h-[calc(100%-121px)]"
               onTimeUpdate={(event) => {
                 const video = event.currentTarget;
                 if (video.duration) setProgress((video.currentTime / video.duration) * 100);
@@ -68,7 +68,7 @@ export function ProjectGallery({ images, title }: { images: CaptionedImage[]; ti
               onPause={() => setPlaying(false)}
             />
           ) : (
-            <div className="absolute inset-x-0 inset-y-8 sm:inset-y-9">
+            <div className="absolute inset-x-0 top-8 bottom-16 sm:top-[41px] sm:bottom-20">
               <Image
                 key={current.handle}
                 src={cdnImage(current.image!.url)}
@@ -154,14 +154,14 @@ export function ProjectGallery({ images, title }: { images: CaptionedImage[]; ti
             </div>
           )}
 
-          <div className="text-button absolute inset-x-6 bottom-5 z-10 flex items-center justify-between uppercase">
+          <div className="text-secondary absolute inset-x-4 bottom-4 z-10 flex items-center justify-between sm:inset-x-[17px] sm:bottom-[44px]">
             <span className="tabular-nums">
               {String(index + 1).padStart(2, "0")} / {String(usable.length).padStart(2, "0")}
             </span>
             <button
               type="button"
               onClick={() => setLightboxIndex(index)}
-              className="flex items-center gap-1.5 uppercase transition-opacity duration-(--sb-duration-base) hover:opacity-70"
+              className="text-h4 flex items-center gap-1.5 uppercase transition-opacity duration-(--sb-duration-base) hover:opacity-70"
             >
               View gallery
               <Plus className="size-3.5" strokeWidth={1.5} aria-hidden />
