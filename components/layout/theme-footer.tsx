@@ -3,7 +3,7 @@ import { SectionRenderer } from "@/components/page-builder/section-renderer";
 import { Container } from "@/components/ui/container";
 import { designStyle } from "@/lib/page-builder/design";
 import { HEX_COLOR } from "@/lib/page-builder/fields";
-import { ZONES, type FooterLayout, type MenuRef, type ThemeLayoutContent } from "@/lib/theme-builder/layout";
+import { ZONES, type FooterLayout, type ThemeElement, type MenuRef, type ThemeLayoutContent } from "@/lib/theme-builder/layout";
 import { cn } from "@/lib/utils/cn";
 
 import { ElementRun, responsivePadding } from "./theme-elements";
@@ -20,6 +20,13 @@ import { loadThemeData } from "./theme-header";
 export function footerMenus(footer: FooterLayout): MenuRef[] {
   const all = [...footer.columns.flatMap((column) => column.elements), ...ZONES.flatMap((zone) => footer.bottom[zone])];
   return [...new Set(all.filter((element) => element.type === "menu").map((element) => element.settings.menu as MenuRef))];
+}
+
+/** Phone layout "Links in a row, centred" — how a column behaves, by what it holds. */
+function groupedColumn(elements: ThemeElement[]): string {
+  if (elements.length > 0 && elements.every((element) => element.type === "menu")) return "items-center text-center lg:items-stretch lg:text-left";
+  if (elements.length > 0 && elements.every((element) => element.type === "social")) return "col-span-3 items-center mt-6 lg:col-span-1 lg:mt-0 lg:items-stretch";
+  return "col-span-3 lg:col-span-1";
 }
 
 export async function ThemeFooter({
@@ -73,16 +80,26 @@ export async function ThemeFooter({
           <SectionRenderer sections={footer.sections} context={{ pageTitle: "Studio Bizar", preview }} />
         </div>
       ) : null}
-      <Container>
+      {/* Figma: the footer's content sits 40px in from each edge (monogram/columns at x41, socials end at x1689 of 1728), not on the 20px page gutter. */}
+      <Container className="lg:px-10">
         <div {...top.attrs} {...bottomPad.attrs} style={{ ...top.style, ...bottomPad.style } as React.CSSProperties} className="pt-12 pb-4">
           <div
             className={cn(
               "grid gap-x-[var(--sb-col-gap)] gap-y-12 lg:[grid-template-columns:var(--sb-cols)]",
-              footer.style.mobileColumns === "two" ? "grid-cols-2" : "grid-cols-1",
+              footer.style.mobileColumns === "two" ? "grid-cols-2" : footer.style.mobileColumns === "grouped" ? "grid-cols-3" : "grid-cols-1",
             )}
           >
             {footer.columns.map((column) => (
-              <div key={column.id} className="flex min-w-0 flex-col">
+              <div
+                key={column.id}
+                className={cn(
+                  "flex min-w-0 flex-col",
+                  // Figma (393px): the brand/newsletter block and the social icons run the full
+                  // width, the three link menus share a row with their text centred, and
+                  // everything under the menus is centred too.
+                  footer.style.mobileColumns === "grouped" && groupedColumn(column.elements),
+                )}
+              >
                 <ElementRun elements={column.elements} data={data} gap={28} axis="column" />
               </div>
             ))}
@@ -90,7 +107,7 @@ export async function ThemeFooter({
 
           <div
             className={cn(
-              "text-tertiary mt-4 flex flex-col",
+              "text-caption mt-4 flex flex-col",
               centred ? "sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center" : "sm:flex-row sm:items-center sm:justify-between",
             )}
           >

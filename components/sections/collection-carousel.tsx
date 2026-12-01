@@ -40,7 +40,7 @@ export function CollectionCarousel({
       </section>
 
       {viewAllHref && (
-        <Container className="flex justify-center py-14">
+        <Container className="flex justify-center pt-10 pb-14">
           <ButtonLink href={viewAllHref}>{viewAllLabel}</ButtonLink>
         </Container>
       )}

@@ -302,7 +302,7 @@ export type FooterLayout = {
     border: boolean;
     borderColor: string;
     /** On phones: columns one under another, or two side by side. */
-    mobileColumns: "one" | "two";
+    mobileColumns: "one" | "two" | "grouped";
     design: DesignValue;
   };
 };
@@ -390,7 +390,8 @@ export function defaultLayoutContent(): ThemeLayoutContent {
       style: {
         background: "",
         color: "",
-        border: false,
+        // Figma: a 1px hairline under the bar, full width.
+        border: true,
         borderColor: "",
         shadow: "none",
         paddingY: { d: 20 },
@@ -428,8 +429,9 @@ export function defaultLayoutContent(): ThemeLayoutContent {
       style: {
         background: "",
         color: "",
-        paddingTop: { d: 48 },
-        paddingBottom: { d: 16 },
+        // Figma: column headings sit 40px under the footer's top edge; the last row, 46px above its bottom.
+        paddingTop: { d: 40 },
+        paddingBottom: { d: 46 },
         columnGap: 197,
         border: false,
         borderColor: "",
@@ -562,7 +564,7 @@ const footerSchema = z.strictObject({
     columnGap: z.number().int().min(0).max(320),
     border: z.boolean(),
     borderColor: hex,
-    mobileColumns: z.enum(["one", "two"]),
+    mobileColumns: z.enum(["one", "two", "grouped"]),
     design: designSchema,
   }),
 });

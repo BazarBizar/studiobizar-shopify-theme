@@ -148,14 +148,12 @@ export default async function HomePage() {
         title="New In"
         products={newIn}
         viewAllHref={newInHandle ? `/collections/${newInHandle}` : "/shop"}
-        viewAllPlacement="heading"
       />
 
       <ProductRail
         title="Monthly Selection"
         products={monthly}
         viewAllHref={monthlyHandle ? `/collections/${monthlyHandle}` : "/shop"}
-        viewAllPlacement="heading"
       />
 
       {storyImage && (

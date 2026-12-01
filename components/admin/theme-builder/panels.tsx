@@ -1024,6 +1024,7 @@ export function FooterPanel({
           options={[
             { value: "one", label: "One under another" },
             { value: "two", label: "Two side by side" },
+            { value: "grouped", label: "Links in a row, centred" },
           ]}
           onChange={(next) => setStyle("mobileColumns", (next ?? "one") as FooterLayout["style"]["mobileColumns"])}
         />

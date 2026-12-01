@@ -47,8 +47,8 @@ export function ProjectGallery({ images, title }: { images: CaptionedImage[]; ti
 
   return (
     <>
-      <figure className="relative">
-        <div className="relative aspect-2/3 w-full overflow-hidden bg-foreground/5 sm:aspect-wide">
+      <figure className="relative mx-auto w-full max-w-[87.75rem]">
+        <div data-surface="black" className="relative aspect-4/5 w-full overflow-hidden bg-background text-foreground sm:aspect-3/2">
           {current.video ? (
             <video
               ref={videoRef}
@@ -59,7 +59,7 @@ export function ProjectGallery({ images, title }: { images: CaptionedImage[]; ti
               loop
               muted={muted}
               playsInline
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-x-0 inset-y-8 h-[calc(100%-4rem)] w-full object-contain sm:inset-y-9"
               onTimeUpdate={(event) => {
                 const video = event.currentTarget;
                 if (video.duration) setProgress((video.currentTime / video.duration) * 100);
@@ -68,14 +68,17 @@ export function ProjectGallery({ images, title }: { images: CaptionedImage[]; ti
               onPause={() => setPlaying(false)}
             />
           ) : (
-            <Image
-              src={cdnImage(current.image!.url)}
-              alt={current.image!.altText ?? title}
-              fill
-              priority
-              className="object-cover"
-              sizes="100vw"
-            />
+            <div className="absolute inset-x-0 inset-y-8 sm:inset-y-9">
+              <Image
+                key={current.handle}
+                src={cdnImage(current.image!.url)}
+                alt={current.image!.altText ?? title}
+                fill
+                priority
+                className="animate-[sb-gallery-in_var(--sb-duration-slow)_var(--sb-ease-out)_both] object-contain"
+                sizes="(max-width: 749px) 100vw, 1400px"
+              />
+            </div>
           )}
 
           {usable.length > 1 && (
@@ -84,17 +87,17 @@ export function ProjectGallery({ images, title }: { images: CaptionedImage[]; ti
                 type="button"
                 onClick={() => goTo(index - 1)}
                 aria-label="Previous"
-                className="absolute top-1/2 left-5 z-10 -translate-y-1/2 rounded-full border border-foreground bg-background/85 p-3 text-foreground opacity-70 transition-opacity hover:opacity-100"
+                className="absolute top-1/2 left-6 z-10 -translate-y-1/2 rounded-full border border-foreground/80 p-1.5 text-foreground opacity-80 transition-opacity hover:opacity-100"
               >
-                <ArrowLeft className="size-4" strokeWidth={1.5} aria-hidden />
+                <ArrowLeft className="size-3" strokeWidth={1.5} aria-hidden />
               </button>
               <button
                 type="button"
                 onClick={() => goTo(index + 1)}
                 aria-label="Next"
-                className="absolute top-1/2 right-5 z-10 -translate-y-1/2 rounded-full border border-foreground bg-background/85 p-3 text-foreground opacity-70 transition-opacity hover:opacity-100"
+                className="absolute top-1/2 right-6 z-10 -translate-y-1/2 rounded-full border border-foreground/80 p-1.5 text-foreground opacity-80 transition-opacity hover:opacity-100"
               >
-                <ArrowRight className="size-4" strokeWidth={1.5} aria-hidden />
+                <ArrowRight className="size-3" strokeWidth={1.5} aria-hidden />
               </button>
             </>
           )}
@@ -150,56 +153,26 @@ export function ProjectGallery({ images, title }: { images: CaptionedImage[]; ti
               </button>
             </div>
           )}
+
+          <div className="text-button absolute inset-x-6 bottom-5 z-10 flex items-center justify-between uppercase">
+            <span className="tabular-nums">
+              {String(index + 1).padStart(2, "0")} / {String(usable.length).padStart(2, "0")}
+            </span>
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(index)}
+              className="flex items-center gap-1.5 uppercase transition-opacity duration-(--sb-duration-base) hover:opacity-70"
+            >
+              View gallery
+              <Plus className="size-3.5" strokeWidth={1.5} aria-hidden />
+            </button>
+          </div>
         </div>
 
         {current.caption && (
           <figcaption className="text-tertiary mt-3 text-muted">{current.caption}</figcaption>
         )}
       </figure>
-
-      <div className="text-secondary mt-4 flex items-center justify-between border-t border-border pt-4">
-        <span className="tabular-nums">
-          {String(index + 1).padStart(2, "0")} / {String(usable.length).padStart(2, "0")}
-        </span>
-        <button
-          type="button"
-          onClick={() => setLightboxIndex(index)}
-          className="flex items-center gap-2 uppercase tracking-[0.06em] transition-opacity hover:opacity-70"
-        >
-          View gallery
-          <Plus className="size-4" strokeWidth={1.5} aria-hidden />
-        </button>
-      </div>
-
-      {usable.length > 1 && (
-        <ul className="mt-4 flex gap-3 overflow-x-auto">
-          {usable.map((item, i) =>
-            i === index ? null : (
-              <li key={item.handle}>
-                <button
-                  type="button"
-                  onClick={() => goTo(i)}
-                  aria-label={`View image ${i + 1} of ${usable.length}`}
-                  className="relative block aspect-61/49 w-19 shrink-0 overflow-hidden bg-foreground/5 opacity-70 transition-opacity hover:opacity-100"
-                >
-                  <Image
-                    src={cdnImage(item.image!.url, 240)}
-                    alt=""
-                    fill
-                    className="object-cover"
-                    sizes="76px"
-                  />
-                  {item.video && (
-                    <span className="absolute inset-0 flex items-center justify-center bg-black/20">
-                      <Play className="size-4 text-white" strokeWidth={1.5} fill="currentColor" aria-hidden />
-                    </span>
-                  )}
-                </button>
-              </li>
-            ),
-          )}
-        </ul>
-      )}
 
       <Lightbox images={usable} index={lightboxIndex} onClose={() => setLightboxIndex(-1)} title={title} />
     </>

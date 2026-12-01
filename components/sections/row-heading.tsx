@@ -1,28 +1,29 @@
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 
-/** A row's heading with its `view all` link trailing on the right. */
-export function RowHeading({
-  title,
+/**
+ * A row's heading. Figma puts the 24px heading 25px above the row and the
+ * `view all` button *under* it (see `RowMore`), never beside the heading.
+ */
+export function RowHeading({ title, className }: { title: string; className?: string }) {
+  return <h2 className={cn("text-h2 mb-[25px]", className)}>{title}</h2>;
+}
+
+/** The row's `view all` button: left on the gutter, 40px below the row (Figma: 249×31 at +40). */
+export function RowMore({
   href,
   label = "view all",
   className,
 }: {
-  title: string;
   href?: string;
   /** The button's text — "view all" unless the builder's "Show more button" says otherwise. */
   label?: string;
-  /** For a row that sits on its own band and needs a different ink. */
   className?: string;
 }) {
+  if (!href) return null;
   return (
-    <div className={cn("mb-8 flex items-end justify-between gap-6", className)}>
-      <h2 className="text-h2">{title}</h2>
-      {href && (
-        <ButtonLink href={href} className="shrink-0">
-          {label}
-        </ButtonLink>
-      )}
+    <div className={cn("mt-10", className)}>
+      <ButtonLink href={href}>{label}</ButtonLink>
     </div>
   );
 }

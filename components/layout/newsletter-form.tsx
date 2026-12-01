@@ -44,7 +44,7 @@ export function NewsletterForm({ inputId = "newsletter-email", className }: { in
   }
 
   return (
-    <form onSubmit={onSubmit} className={`relative ${className ?? "max-w-[26.25rem]"}`}>
+    <form onSubmit={onSubmit} className={`relative ${className ?? "max-w-[30.125rem]"}`}>
       <Honeypot />
       <div className="flex items-center gap-4 border-b border-current pb-2">
         <label htmlFor={inputId} className="sr-only">

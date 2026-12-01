@@ -115,11 +115,11 @@ export function ProductCard({
       </Link>
 
       {!compact && (
-        <div className="mt-3 flex items-start justify-between gap-3">
+        <div className="mt-[15px] flex items-start justify-between gap-3">
           <Link href={href} {...intent} className="min-w-0">
             <h3 className="text-secondary line-clamp-2 font-medium">{product.title}</h3>
             {product.collectionLabel && (
-              <p className="text-tertiary mt-1 truncate text-muted">{product.collectionLabel}</p>
+              <p className="text-tertiary mt-0.5 truncate text-muted">{product.collectionLabel}</p>
             )}
           </Link>
 
@@ -129,7 +129,7 @@ export function ProductCard({
               onClick={quickAdd}
               aria-label={added ? "Added to your inquiry" : `Add ${product.title} to your inquiry`}
               title={added ? "Added to your inquiry" : "Add to inquiry"}
-              className="flex size-8 shrink-0 items-center justify-center border border-foreground/20 transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+              className="flex size-[27px] shrink-0 items-center justify-center border border-foreground/20 transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
             >
               {added ? (
                 <Check className="size-4" strokeWidth={1.5} aria-hidden />

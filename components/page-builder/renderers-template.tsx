@@ -765,20 +765,22 @@ const projectOthers = renderer<"project_others", Awaited<ReturnType<typeof loadP
     if (!data) return null;
     if (data.others.length === 0) return <Absent preview={preview}>Other projects — there are no other projects yet.</Absent>;
     return (
-      <Container className="pb-section">
-        <h2 className={`${headingLook(s, "text-h2").className} mb-8`} style={headingLook(s, "text-h2").style}>
-          {pick(s.title, data.texts["project.others"])}
-        </h2>
-        <Look s={s}>
-          <ul className="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {data.others.map((other) => (
-              <li key={other.handle}>
-                <ProjectCard project={other} view="m" />
-              </li>
-            ))}
-          </ul>
-        </Look>
-      </Container>
+      <section data-surface="light" className="bg-background text-foreground">
+        <Container className="pt-12 pb-10">
+          <h2 className={`${headingLook(s, "text-h2").className} mb-8`} style={headingLook(s, "text-h2").style}>
+            {pick(s.title, data.texts["project.others"])}
+          </h2>
+          <Look s={s}>
+            <ul className="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {data.others.map((other) => (
+                <li key={other.handle}>
+                  <ProjectCard project={other} view="m" />
+                </li>
+              ))}
+            </ul>
+          </Look>
+        </Container>
+      </section>
     );
   },
 });

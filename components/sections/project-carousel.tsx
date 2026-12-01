@@ -1,5 +1,5 @@
 import { ProjectCard } from "@/components/project/project-card";
-import { RowHeading } from "@/components/sections/row-heading";
+import { RowHeading, RowMore } from "@/components/sections/row-heading";
 import { Carousel } from "@/components/ui/carousel";
 import { Container } from "@/components/ui/container";
 import type { CarouselView } from "@/lib/page-builder/carousel-view";
@@ -9,7 +9,7 @@ import type { ProjectCard as ProjectCardType } from "@/lib/shopify/entities";
  * Project cards in a row that scrolls — the same cards as "Selected Projects", three
  * across on desktop with the arrows, and the next one peeking in on a phone. The
  * builder's carousel settings (items across, how far an arrow moves) arrive as `view`;
- * `more` is the button beside the heading.
+ * `more` is the button under the row.
  */
 export function ProjectCarousel({
   title,
@@ -26,7 +26,7 @@ export function ProjectCarousel({
 
   return (
     <Container className="pb-section">
-      <RowHeading title={title} href={more?.href} label={more?.label} />
+      <RowHeading title={title} />
       <Carousel
         ariaLabel={title}
         slideClassName="w-[87%] sm:w-[calc(50%-0.3125rem)] lg:w-[calc(33.333%-0.42rem)]"
@@ -37,6 +37,7 @@ export function ProjectCarousel({
           <ProjectCard key={project.handle} project={project} view="m" />
         ))}
       </Carousel>
+      <RowMore href={more?.href} label={more?.label} />
     </Container>
   );
 }

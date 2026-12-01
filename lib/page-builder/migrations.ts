@@ -214,7 +214,7 @@ const homePage = (input: MigrationInput): SectionInstance[] => {
   const rail = (title: string, collection: ResourceRef | null) =>
     section(
       "product_rail",
-      { title, source: "collection", collection, limit: 12, viewAll: true, viewAllPlacement: "heading" },
+      { title, source: "collection", collection, limit: 12, viewAll: true, viewAllPlacement: "below" },
       collection !== null,
     );
 
