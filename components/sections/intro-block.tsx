@@ -40,15 +40,15 @@ export function IntroBody({ title, html, href, label, variant = "outline", plain
       <h2 className="text-h2">{title}</h2>
       {html &&
         (paragraph !== null ? (
-          <p className="text-body mt-6 max-w-[44rem]" dangerouslySetInnerHTML={{ __html: paragraph }} />
+          <p className="text-body mt-[25px] max-w-[35.5625rem]" dangerouslySetInnerHTML={{ __html: paragraph }} />
         ) : (
           <div
-            className={plain ? "text-body mt-6 max-w-[44rem]" : "sb-prose mt-6 max-w-[44rem]"}
+            className={plain ? "text-body mt-[25px] max-w-[35.5625rem]" : "sb-prose mt-[25px] max-w-[35.5625rem]"}
             dangerouslySetInnerHTML={{ __html: html }}
           />
         ))}
       {href && label && (
-        <ButtonLink href={href} className="mt-8" variant={variant}>
+        <ButtonLink href={href} className="mt-[25px]" variant={variant}>
           {label}
         </ButtonLink>
       )}

@@ -13,7 +13,7 @@ export function FaqGroups({ groups, className }: { groups: FaqGroup[]; className
       {groups.map((group, index) => (
         <section key={group.category ?? `group-${index}`} className="mb-12">
           {group.category && (
-            <h2 className="text-h3 mb-2 text-muted uppercase tracking-[0.06em]">{group.category}</h2>
+            <h2 className="text-h3 mb-2 text-muted uppercase">{group.category}</h2>
           )}
           {group.items.map((item) => (
             <Accordion key={item.handle} title={item.question}>

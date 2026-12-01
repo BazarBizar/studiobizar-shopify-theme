@@ -45,8 +45,8 @@ export function PageHeading({
                 variant === "lead"
                   ? "sb-prose mt-6 max-w-[36rem] text-h2"
                   : compact
-                    ? "sb-prose mt-8 max-w-[44rem]"
-                    : "sb-prose mt-10 max-w-[44rem]"
+                    ? "sb-prose mt-8 max-w-[35.5625rem]"
+                    : "sb-prose mt-10 max-w-[35.5625rem]"
               }
               dangerouslySetInnerHTML={{ __html: html }}
             />

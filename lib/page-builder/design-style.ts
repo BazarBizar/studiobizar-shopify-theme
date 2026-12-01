@@ -518,7 +518,7 @@ export const SURFACE_COLOURS: Record<string, { background: string; text: string 
   light: { background: "#ebe8e3", text: "#302f2d" },
   dark: { background: "#302f2d", text: "#ebe8e3" },
   olive: { background: "#41473e", text: "#ebe8e3" },
-  mocha: { background: "#4a3c3f", text: "#ebe8e3" },
+  mocha: { background: "#521011", text: "#ebe8e3" },
   blue: { background: "#47515c", text: "#ebe8e3" },
   black: { background: "#1d1d1b", text: "#ebe8e3" },
 };

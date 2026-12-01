@@ -159,7 +159,7 @@ export function SearchOverlay() {
 
               {trimmed.length > 0 && results.pages.length > 0 && (
                 <div className="mt-8">
-                  <h2 className="text-tertiary mb-3 text-muted uppercase tracking-[0.06em]">Pages</h2>
+                  <h2 className="text-tertiary mb-3 text-muted uppercase">Pages</h2>
                   <ul className="flex flex-col gap-2">
                     {results.pages.map((page) => (
                       <li key={page.id}>
@@ -178,7 +178,7 @@ export function SearchOverlay() {
 
               {trimmed.length > 0 && results.collections.length > 0 && (
                 <div className="mt-8">
-                  <h2 className="text-tertiary mb-3 text-muted uppercase tracking-[0.06em]">Collections</h2>
+                  <h2 className="text-tertiary mb-3 text-muted uppercase">Collections</h2>
                   <ul className="flex flex-col gap-2">
                     {results.collections.map((collection) => (
                       <li key={collection.id}>
@@ -197,7 +197,7 @@ export function SearchOverlay() {
 
               {trimmed.length > 0 && results.products.length > 0 && (
                 <div className="mt-8">
-                  <h2 className="text-tertiary mb-3 text-muted uppercase tracking-[0.06em]">Products</h2>
+                  <h2 className="text-tertiary mb-3 text-muted uppercase">Products</h2>
                   <ul className="grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
                     {results.products.map((product) => (
                       <li key={product.id}>
@@ -230,7 +230,7 @@ export function SearchOverlay() {
                   <Link
                     href={`/search?q=${encodeURIComponent(trimmed)}`}
                     onClick={close}
-                    className="text-button sb-underline uppercase tracking-[0.06em]"
+                    className="text-button sb-underline uppercase"
                   >
                     See all results for &ldquo;{trimmed}&rdquo;
                   </Link>

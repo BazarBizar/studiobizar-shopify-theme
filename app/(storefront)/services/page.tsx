@@ -46,7 +46,7 @@ export default async function ServicesPage() {
       <Container className="pt-12 pb-section">
         <h1 className="text-h1">Design Program</h1>
         {intro && (
-          <div className="sb-prose mt-8 max-w-[44rem]" dangerouslySetInnerHTML={{ __html: intro }} />
+          <div className="sb-prose mt-8 max-w-[35.5625rem]" dangerouslySetInnerHTML={{ __html: intro }} />
         )}
       </Container>
 
@@ -57,7 +57,7 @@ export default async function ServicesPage() {
 
       <Container className="pb-section">
         <h2 className="text-h2">Beyond The Project</h2>
-        <p className="text-body mt-6 max-w-[44rem]">
+        <p className="text-body mt-6 max-w-[35.5625rem]">
           Looking for ready-to-order collections? Our Bazar Bizar Partner Program provides direct
           access to real-time stock, pricing and an efficient order platform for professionals.
           Combined with our Design Program, it offers maximum flexibility.

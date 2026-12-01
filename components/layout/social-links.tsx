@@ -11,7 +11,7 @@ import { SOCIAL_LINKS, type SocialLink } from "@/lib/social";
  */
 export function SocialLinks({ links = SOCIAL_LINKS }: { links?: SocialLink[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-[0.45rem] gap-y-[0.45rem]">
+    <ul className="flex flex-wrap gap-[0.45rem] lg:grid lg:grid-cols-2">
       {links
         .filter((social) => social.href)
         .map((social) => {

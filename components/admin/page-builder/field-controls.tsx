@@ -328,7 +328,7 @@ const BRAND_COLOURS = [
   { value: "#302f2d", label: "Dark wood" },
   { value: "#41473e", label: "Black olive" },
   { value: "#47515c", label: "Charcoal blue" },
-  { value: "#4a3c3f", label: "Deep mocha" },
+  { value: "#521011", label: "Deep mocha" },
   { value: "#1d1d1b", label: "Off-black" },
   { value: "#ffffff", label: "White" },
 ] as const;

@@ -91,7 +91,7 @@ export async function Footer({
         {/* Link columns */}
         {FOOTER_COLUMNS.map((column, index) => (
           <nav key={column.key} aria-label={column.heading}>
-            <h2 className="text-h4 mb-4 uppercase tracking-[0.06em]">
+            <h2 className="text-h4 mb-4 uppercase">
               {column.heading}
             </h2>
             <ul className="flex flex-col gap-3">

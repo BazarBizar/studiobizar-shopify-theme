@@ -141,7 +141,7 @@ export function ProductGrid({
             type="button"
             onClick={() => void fetchNextPage()}
             disabled={isFetchingNextPage}
-            className="text-button sb-underline uppercase tracking-[0.06em] disabled:opacity-50"
+            className="text-button sb-underline uppercase disabled:opacity-50"
           >
             {isFetchingNextPage ? "Loading" : "Load more"}
           </button>

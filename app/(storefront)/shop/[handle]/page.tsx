@@ -190,7 +190,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
           <div className="max-w-[35rem]">
             <nav
               aria-label="Breadcrumb"
-              className="text-tertiary font-medium tracking-[0.02em] text-muted uppercase"
+              className="text-button uppercase"
             >
               <Link href="/shop" className="sb-underline">
                 products
@@ -228,15 +228,15 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
             {specs.length > 0 && (
               <dl className="mt-12 flex flex-col gap-3">
                 {specs.map((spec) => (
-                  <div key={spec.label} className="grid grid-cols-[10rem_1fr] gap-4">
-                    <dt className="text-h4">{spec.label}</dt>
+                  <div key={spec.label} className="grid grid-cols-[8.8125rem_1fr] gap-4">
+                    <dt className="text-secondary">{spec.label}</dt>
                     <dd className="text-tertiary">{spec.value}</dd>
                   </div>
                 ))}
               </dl>
             )}
 
-            <p className="text-h4 mt-10 border-t border-border pt-10 italic">{texts["product.priceOnRequest"]}</p>
+            <p className="text-secondary mt-10 border-t border-border pt-10 italic">{texts["product.priceOnRequest"]}</p>
 
             <div className="mt-5">
               {variant ? (

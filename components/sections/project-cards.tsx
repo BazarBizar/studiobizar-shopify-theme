@@ -1,5 +1,5 @@
 import { ProjectCard } from "@/components/project/project-card";
-import { RowHeading } from "@/components/sections/row-heading";
+import { RowHeading, RowMore } from "@/components/sections/row-heading";
 import { Container } from "@/components/ui/container";
 import type { ProjectCard as ProjectCardType } from "@/lib/shopify/entities";
 
@@ -25,7 +25,7 @@ export function ProjectCards({
 
   return (
     <Container className="pb-section">
-      <RowHeading title={title} href={href} />
+      <RowHeading title={title} />
       <ul
         className={
           view === "l"
@@ -40,6 +40,7 @@ export function ProjectCards({
         ))}
       </ul>
 
+      <RowMore href={href} />
       {children}
     </Container>
   );

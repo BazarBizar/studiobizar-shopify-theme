@@ -133,7 +133,7 @@ export function ThemeElementView({
       const title = String(s.title ?? "").trim();
       return (
         <nav aria-label={title || "Menu"}>
-          {title ? <h2 className="text-h4 mb-4 uppercase tracking-[0.06em]">{title}</h2> : null}
+          {title ? <h2 className="text-h4 mb-4 uppercase">{title}</h2> : null}
           <ul
             className={cn("flex", column ? "flex-col gap-3" : "flex-wrap items-center gap-y-2")}
             style={column ? undefined : { columnGap: `${Number(s.linkGap ?? 36)}px` }}
@@ -172,7 +172,9 @@ export function ThemeElementView({
 
     case "social":
       return (
-        <div>
+        // Figma leaves 246px between the last link column and the icons, 49px more than
+        // the 197px between the link columns themselves.
+        <div className="lg:ml-[3.0625rem]">
           <h2 className="sr-only">Follow Studio Bizar</h2>
           <SocialLinks links={resolveSocialLinks(data.settings.social)} />
         </div>
@@ -225,7 +227,7 @@ export function ThemeElementView({
     case "copyright":
       return (
         // A paragraph, so the element's typography (the design value's text) reaches it.
-        <p className="text-tertiary">
+        <p className="text-caption">
           {String(s.text ?? "© {year} Studio Bizar").replaceAll("{year}", String(new Date().getFullYear()))}
         </p>
       );

@@ -85,9 +85,9 @@ function ProjectJsonLd({ project }: { project: Project }) {
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-secondary text-muted lowercase">{label}</dt>
+      <dt className="text-h4 uppercase">{label}</dt>
       {/* Collaborators arrive as a multi-line field; each credit gets its own line. */}
-      <dd className="text-secondary mt-1 whitespace-pre-line">{value}</dd>
+      <dd className="text-secondary mt-1 whitespace-pre-line italic">{value}</dd>
     </div>
   );
 }
@@ -142,7 +142,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[hand
   ].filter((row): row is { label: string; value: string } => Boolean(row.value));
 
   return (
-    <PageShell surface="black">
+    <PageShell surface="dark">
       <ProjectJsonLd project={project} />
 
       {project.heroImage && (
@@ -191,16 +191,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[hand
       {featured.length > 0 && <ProductRail title={texts["project.featured"]} products={featured} viewAllHref="/shop" />}
 
       {others.length > 0 && (
-        <Container className="pb-section">
-          <h2 className="text-h2 mb-8">{texts["project.others"]}</h2>
-          <ul className="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((other) => (
-              <li key={other.handle}>
-                <ProjectCard project={other} view="m" />
-              </li>
-            ))}
-          </ul>
-        </Container>
+        // Figma: this band sits on the light ground (earth) with dark text, full-bleed.
+        <section data-surface="light" className="bg-background text-foreground">
+          <Container className="pt-12 pb-10">
+            <h2 className="text-h2 mb-8">{texts["project.others"]}</h2>
+            <ul className="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {others.map((other) => (
+                <li key={other.handle}>
+                  <ProjectCard project={other} view="m" />
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </section>
       )}
 
       <Container className="pb-section">

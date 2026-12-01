@@ -60,15 +60,15 @@ export function CollectionCard({
                 className="h-auto w-3/5 object-contain"
               />
             ) : (
-              <span className="text-display text-center leading-none tracking-[0.02em] text-foreground uppercase">
+              <span className="text-display text-center leading-none text-foreground uppercase">
                 {wordmark}
               </span>
             )}
           </div>
         </div>
 
-        <h2 className="text-dark-wood mt-3">{collection.title}</h2>
-        {byline && <p data-byline="" className="text-tertiary mt-1 text-slate">by {byline}</p>}
+        <h2 className="text-secondary mt-[15px] font-medium">{collection.title}</h2>
+        {byline && <p data-byline="" className="text-tertiary mt-0.5">by {byline}</p>}
       </Link>
     </article>
   );

@@ -55,7 +55,7 @@ export function FeaturedProduct({
           ))}
         </div>
 
-        <div className="max-w-[34rem]">
+        <div className="max-w-[35.5625rem]">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="text-h1">{title || "Choose a product"}</h2>
           <Prose html={html} className="mt-6" />

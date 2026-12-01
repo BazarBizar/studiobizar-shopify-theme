@@ -828,6 +828,26 @@ export function HeaderPanel({ edits }: { edits: Edits }) {
           placeholder="20"
           onChange={(next) => setStyle("paddingY", next ?? {})}
         />
+        <ResponsiveSlider
+          label="Space above only (overrides the above)"
+          unit="px"
+          min={0}
+          max={120}
+          step={1}
+          value={header.style.paddingTop ?? {}}
+          placeholder="same"
+          onChange={(next) => setStyle("paddingTop", next ?? {})}
+        />
+        <ResponsiveSlider
+          label="Space below only (overrides the above)"
+          unit="px"
+          min={0}
+          max={120}
+          step={1}
+          value={header.style.paddingBottom ?? {}}
+          placeholder="same"
+          onChange={(next) => setStyle("paddingBottom", next ?? {})}
+        />
         <Slider
           label="Space between elements"
           unit="px"
@@ -1024,6 +1044,7 @@ export function FooterPanel({
           options={[
             { value: "one", label: "One under another" },
             { value: "two", label: "Two side by side" },
+            { value: "grouped", label: "Links in a row, centred" },
           ]}
           onChange={(next) => setStyle("mobileColumns", (next ?? "one") as FooterLayout["style"]["mobileColumns"])}
         />

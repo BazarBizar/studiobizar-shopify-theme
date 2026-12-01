@@ -42,7 +42,7 @@
   --color-dark-wood: #302f2d; /* [figma] warm near-black, body copy + dark pages */
   --color-black-olive: #41473e; /* [figma] footer ground                           */
   --color-charcoal-blue: #47515c; /* [figma] cool accent ground                      */
-  --color-deep-mocha: #4a3c3f; /* [figma] oxblood ground, Contact + Designers     */
+  --color-deep-mocha: #521011; /* [figma] oxblood ground, desktop Contact + Designers (phones: #4a3c3f, below) */
   --color-off-black: #1d1d1b; /* [figma] true black, Gallery + Project detail    */
 
   /* Named in the brief but absent from all 14 designs. Confirm before use. */
@@ -61,7 +61,7 @@
   --sb-background: var(--color-earth);
   --sb-foreground: var(--color-dark-wood);
   --sb-surface: var(--color-earth);
-  --sb-muted: color-mix(in srgb, var(--color-dark-wood) 55%, transparent);
+  --sb-muted: var(--sb-foreground); /* Figma has no tinted text: every text fill is the full ground-contrast colour */
   --sb-border: color-mix(in srgb, var(--color-dark-wood) 22%, transparent);
   --sb-primary: var(--color-dark-wood);
   --sb-primary-foreground: var(--color-earth);
@@ -143,12 +143,17 @@
   --sb-radius-pill: 62.4375rem;
 
   /* ---------------------------------------------------------------------
-     F. MOTION — short, ease-out, nothing decorative.
+     F. MOTION — smooth, eased, nothing decorative. Tune the feel here only:
+     every hover, header and reveal transition reads these three durations.
      --------------------------------------------------------------------- */
-  --sb-duration-fast: 150ms;
-  --sb-duration-base: 220ms;
-  --sb-duration-slow: 300ms;
-  --sb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Figma sets every text style to line-height 100% ("Auto" = the font's own, 0.995em
+     in the file), not CSS `normal` (~1.2em). Change here to loosen all copy at once. */
+  --sb-lh: 1;
+
+  --sb-duration-fast: 200ms;
+  --sb-duration-base: 400ms;
+  --sb-duration-slow: 700ms;
+  --sb-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --sb-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -198,31 +203,44 @@
     system-ui, sans-serif;
 
   --text-h1: var(--fs-h1);
-  --text-h1--line-height: normal;
+  --text-h1--line-height: var(--sb-lh);
+  --text-h1--font-weight: 700;
   --text-h2: var(--fs-h2);
-  --text-h2--line-height: normal;
+  --text-h2--line-height: var(--sb-lh);
+  --text-h2--font-weight: 700;
   --text-h3: var(--fs-h3);
-  --text-h3--line-height: normal;
+  --text-h3--line-height: var(--sb-lh);
+  --text-h3--font-weight: 700;
   --text-h4: var(--fs-h4);
-  --text-h4--line-height: normal;
+  --text-h4--line-height: var(--sb-lh);
+  --text-h4--font-weight: 700;
   --text-body: var(--fs-body);
-  --text-body--line-height: normal;
+  --text-body--line-height: var(--sb-lh);
+  --text-body--font-weight: 400;
   --text-secondary: var(--fs-secondary);
-  --text-secondary--line-height: normal;
+  --text-secondary--line-height: var(--sb-lh);
+  --text-secondary--font-weight: 400; /* Figma: nav, footer links, hints are 16/400; only product titles are 500 (product-card adds font-medium) */
   --text-tertiary: var(--fs-tertiary);
-  --text-tertiary--line-height: normal;
+  --text-tertiary--line-height: var(--sb-lh);
+  --text-tertiary--font-weight: 300;
   --text-caption: var(--fs-caption);
-  --text-caption--line-height: normal;
+  --text-caption--line-height: var(--sb-lh);
+  --text-caption--font-weight: 400;
   --text-button: var(--fs-button);
-  --text-button--line-height: normal;
+  --text-button--line-height: var(--sb-lh);
+  --text-button--font-weight: 700;
   --text-sku: var(--fs-sku);
-  --text-sku--line-height: normal;
+  --text-sku--line-height: var(--sb-lh);
+  --text-sku--font-weight: 400;
   --text-display: var(--fs-display);
-  --text-display--line-height: normal;
+  --text-display--line-height: var(--sb-lh);
+  --text-display--font-weight: 700;
   --text-display-lg: var(--fs-display-lg);
-  --text-display-lg--line-height: normal;
+  --text-display-lg--line-height: var(--sb-lh);
+  --text-display-lg--font-weight: 700;
   --text-micro: var(--fs-micro);
-  --text-micro--line-height: normal;
+  --text-micro--line-height: var(--sb-lh);
+  --text-micro--font-weight: 500;
 
   /* layout */
   /* `sm:` is the one mobile/desktop line in this project, so it is pinned to
@@ -262,7 +280,7 @@
   --sb-background: var(--color-earth);
   --sb-surface: var(--color-earth);
   --sb-foreground: var(--color-dark-wood);
-  --sb-muted: color-mix(in srgb, var(--color-dark-wood) 55%, transparent);
+  --sb-muted: var(--sb-foreground); /* Figma has no tinted text: every text fill is the full ground-contrast colour */
   --sb-border: color-mix(in srgb, var(--color-dark-wood) 22%, transparent);
   --sb-primary: var(--color-dark-wood);
   --sb-primary-foreground: var(--color-earth);
@@ -272,7 +290,7 @@
   --sb-background: var(--color-dark-wood);
   --sb-surface: var(--color-dark-wood);
   --sb-foreground: var(--color-earth);
-  --sb-muted: color-mix(in srgb, var(--color-earth) 60%, transparent);
+  --sb-muted: var(--sb-foreground); /* Figma has no tinted text: every text fill is the full ground-contrast colour */
   --sb-border: color-mix(in srgb, var(--color-earth) 26%, transparent);
   --sb-primary: var(--color-earth);
   --sb-primary-foreground: var(--color-dark-wood);
@@ -282,7 +300,7 @@
   --sb-background: var(--color-black-olive);
   --sb-surface: var(--color-black-olive);
   --sb-foreground: var(--color-earth);
-  --sb-muted: color-mix(in srgb, var(--color-earth) 60%, transparent);
+  --sb-muted: var(--sb-foreground); /* Figma has no tinted text: every text fill is the full ground-contrast colour */
   --sb-border: color-mix(in srgb, var(--color-earth) 26%, transparent);
   --sb-primary: var(--color-earth);
   --sb-primary-foreground: var(--color-black-olive);
@@ -292,17 +310,26 @@
   --sb-background: var(--color-deep-mocha);
   --sb-surface: var(--color-deep-mocha);
   --sb-foreground: var(--color-earth);
-  --sb-muted: color-mix(in srgb, var(--color-earth) 60%, transparent);
+  --sb-muted: var(--sb-foreground); /* Figma has no tinted text: every text fill is the full ground-contrast colour */
   --sb-border: color-mix(in srgb, var(--color-earth) 26%, transparent);
   --sb-primary: var(--color-earth);
   --sb-primary-foreground: var(--color-deep-mocha);
+}
+
+/* The 393px Contact frame uses a greyer mocha (#4A3C3F) than the 1728px ones (#521011). */
+@media (max-width: 749px) {
+  [data-surface="mocha"] {
+    --sb-background: #4a3c3f;
+    --sb-surface: #4a3c3f;
+    --sb-primary-foreground: #4a3c3f;
+  }
 }
 
 [data-surface="blue"] {
   --sb-background: var(--color-charcoal-blue);
   --sb-surface: var(--color-charcoal-blue);
   --sb-foreground: var(--color-earth);
-  --sb-muted: color-mix(in srgb, var(--color-earth) 60%, transparent);
+  --sb-muted: var(--sb-foreground); /* Figma has no tinted text: every text fill is the full ground-contrast colour */
   --sb-border: color-mix(in srgb, var(--color-earth) 26%, transparent);
   --sb-primary: var(--color-earth);
   --sb-primary-foreground: var(--color-charcoal-blue);
@@ -312,7 +339,7 @@
   --sb-background: var(--color-off-black);
   --sb-surface: var(--color-off-black);
   --sb-foreground: var(--color-earth);
-  --sb-muted: color-mix(in srgb, var(--color-earth) 60%, transparent);
+  --sb-muted: var(--sb-foreground); /* Figma has no tinted text: every text fill is the full ground-contrast colour */
   --sb-border: color-mix(in srgb, var(--color-earth) 26%, transparent);
   --sb-primary: var(--color-earth);
   --sb-primary-foreground: var(--color-off-black);
@@ -324,6 +351,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
@@ -333,8 +361,13 @@
       var(--font-sb-body), "HelveticaNeue", Helvetica, Arial, ui-sans-serif,
       system-ui, sans-serif;
     font-size: var(--fs-body);
-    line-height: normal;
+    line-height: var(--sb-lh);
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Figma sets H1 (36/700) in "Title Case". A section's own text-transform choice (sb-design.css) outranks this. */
+  .text-h1 {
+    text-transform: capitalize;
   }
 
   h1,
@@ -347,7 +380,7 @@
       var(--font-sb-heading), "HelveticaNeue", Helvetica, Arial, ui-sans-serif,
       system-ui, sans-serif;
     font-weight: 400;
-    line-height: normal;
+    line-height: var(--sb-lh);
     text-wrap: balance;
   }
 
@@ -455,8 +488,27 @@
 
 /* Theme header (components/layout/theme-header.tsx): what it does as the page scrolls.
    `data-scrolled` and `--sb-hdr-h` come from HeaderScroll. */
-[data-theme-header] { transition: background-color 0.25s, box-shadow 0.25s, color 0.25s; }
-[data-theme-header] [data-hdr-bar] { transition: padding 0.25s; }
+/* Timing copied from the B2C site (bazarbizar.be): everything that changes between the
+   transparent-over-hero state and the solid scrolled state — background, text,
+   logo/icon fill, hairline — eases over the same 0.3s, so nothing lags behind. */
+[data-theme-header] {
+  --sb-hdr-ease: 0.3s ease;
+  transition:
+    background-color var(--sb-hdr-ease),
+    border-color var(--sb-hdr-ease),
+    box-shadow var(--sb-hdr-ease),
+    color var(--sb-hdr-ease);
+}
+[data-theme-header] :is(a, button, svg, svg path, [data-hdr-bar]) {
+  transition:
+    color var(--sb-hdr-ease),
+    fill var(--sb-hdr-ease),
+    stroke var(--sb-hdr-ease),
+    border-color var(--sb-hdr-ease),
+    background-color var(--sb-hdr-ease),
+    opacity var(--sb-hdr-ease),
+    padding var(--sb-hdr-ease);
+}
 [data-theme-header][data-shrink][data-scrolled] [data-hdr-bar] { padding-block: 0.6rem !important; }
 [data-theme-header][data-scroll-shadow][data-scrolled] { box-shadow: 0 1px 3px rgb(0 0 0 / 0.08), 0 4px 12px rgb(0 0 0 / 0.06); }
 /* Over the page: no background until it scrolls, and the page starts under it. */
@@ -524,7 +576,7 @@
 /* Rich text from Shopify — product descriptions, rich_text_field metafields. */
 @utility sb-prose {
   font-size: var(--fs-body);
-  line-height: 1.55;
+  line-height: var(--sb-lh); /* Figma body copy: 15px on 15px (mobile), 18px on 18px (desktop) */
 
   & > * + * {
     margin-top: 1em;
@@ -850,6 +902,11 @@
    ========================================================================== */
 /* The strip is drawn twice; moving it by half its width loops without a seam.
    The reduced-motion rule above ends it after one 0.01ms run, at rest. */
+@keyframes sb-gallery-in {
+  from { opacity: 0; transform: scale(1.015); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @keyframes sb-marquee {
   from {
     transform: translateX(0);

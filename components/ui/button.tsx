@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils/cn";
 /**
  * The one call-to-action control, in three weights.
  *
- * `solid` is the button measured on the landing page — **251 × 33, filled**,
- * with a 14px label centred in it. It is painted with `bg-primary` /
- * `text-primary-foreground`, so it inverts with the surface on its own: earth
- * on a dark ground, dark wood on an earth one.
+ * `solid` is the "SB - Button" component of the Figma file — **249 × 31, no fill,
+ * a 1px border and a 14px / 700 / uppercase label in the surface's text colour**
+ * (earth on a dark ground, dark wood on an earth one — `border-foreground`
+ * follows the surface). Every button in the 14 designs is this one control.
  *
  * `outline` is the taller bordered control used where a form is being
  * submitted (`enquire`, `Send inquiry`) — 48px, so it pairs with an input.
@@ -22,21 +22,21 @@ import { cn } from "@/lib/utils/cn";
 
 export type ButtonVariant = "solid" | "outline" | "text";
 
-// 212 × 26 on the 393px frames, 251 × 33 on the desktop ones.
+// 214 × 28 on the 393px frames (MOB PDFs: rect 21→235, 864→892), 249 × 31 on the desktop ones (Figma API, not the PDFs).
 const base =
-  "h-[1.625rem] min-w-[13.25rem] sm:h-[2rem] sm:min-w-[16rem] text-button uppercase inline-flex items-center font-medium justify-center transition-colors";
+  "h-7 min-w-[13.375rem] sm:h-[1.9375rem] sm:min-w-[15.5625rem] text-button uppercase inline-flex items-center justify-center transition-colors duration-(--sb-duration-base) ease-out-soft";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  // 251 × 33 measured; min-width so a longer label still fits.
+  // 249 × 31, outlined; min-width so a longer label still fits.
   solid: cn(
     base,
-    " gap-2 px-6 ",
-    "bg-primary text-primary-foreground hover:opacity-85",
+    " gap-2 border border-foreground px-6 ",
+    "hover:bg-foreground hover:text-background",
     "disabled:cursor-not-allowed disabled:opacity-40",
   ),
   outline: cn(
     base,
-    " gap-2 border border-foreground px-8",
+    " gap-2 border border-foreground px-6",
     "hover:bg-foreground hover:text-background",
     "disabled:cursor-not-allowed disabled:opacity-40",
   ),

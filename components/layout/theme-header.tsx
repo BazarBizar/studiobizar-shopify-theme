@@ -97,7 +97,14 @@ export async function ThemeHeader({ content, preview = false }: { content: Theme
   const header = content.header;
   const data = await loadThemeData(content, headerMenus(header));
   const { style: designVars, attrs: designAttrs } = designStyle(header.style.design);
-  const padding = responsivePadding(header.style.paddingY);
+  const paddingBoth = responsivePadding(header.style.paddingY);
+  const paddingTop = responsivePadding(header.style.paddingTop ?? {}, "top");
+  const paddingBottom = responsivePadding(header.style.paddingBottom ?? {}, "bottom");
+  // One side on its own overrides the shared value for that side (sb-design.css orders py before pt/pb).
+  const padding = {
+    style: { ...paddingBoth.style, ...paddingTop.style, ...paddingBottom.style },
+    attrs: { ...paddingBoth.attrs, ...paddingTop.attrs, ...paddingBottom.attrs },
+  };
   /** Only a validated `#rrggbb` reaches a style attribute. */
   const color = (value: string) => (HEX_COLOR.test(value) ? value : undefined);
 

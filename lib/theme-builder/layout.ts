@@ -265,6 +265,9 @@ export type HeaderLayout = {
     shadow: ShadowId;
     /** Space above and below the bar, px. */
     paddingY: Responsive<number>;
+    /** Optional: one side on its own, over `paddingY` (Figma: 20 above, 14 below = a 54px bar). */
+    paddingTop?: Responsive<number>;
+    paddingBottom?: Responsive<number>;
     /** Space between elements in a zone, px. */
     gap: number;
     dropdownBackground: string;
@@ -302,7 +305,7 @@ export type FooterLayout = {
     border: boolean;
     borderColor: string;
     /** On phones: columns one under another, or two side by side. */
-    mobileColumns: "one" | "two";
+    mobileColumns: "one" | "two" | "grouped";
     design: DesignValue;
   };
 };
@@ -390,10 +393,13 @@ export function defaultLayoutContent(): ThemeLayoutContent {
       style: {
         background: "",
         color: "",
-        border: false,
+        // Figma: a 1px hairline under the bar, full width.
+        border: true,
         borderColor: "",
         shadow: "none",
         paddingY: { d: 20 },
+        // Figma header bar: 54px = 20 above, 14 below the 20px row.
+        paddingBottom: { d: 14 },
         gap: 36,
         dropdownBackground: "",
         dropdownColor: "",
@@ -428,8 +434,9 @@ export function defaultLayoutContent(): ThemeLayoutContent {
       style: {
         background: "",
         color: "",
-        paddingTop: { d: 48 },
-        paddingBottom: { d: 16 },
+        // Figma: column headings sit 40px under the footer's top edge; the last row, 46px above its bottom.
+        paddingTop: { d: 40 },
+        paddingBottom: { d: 46 },
         columnGap: 197,
         border: false,
         borderColor: "",
@@ -536,6 +543,8 @@ const headerSchema = z.strictObject({
     borderColor: hex,
     shadow: z.enum(Object.keys(SHADOWS) as [ShadowId, ...ShadowId[]]),
     paddingY: responsivePx(120),
+    paddingTop: responsivePx(120).optional(),
+    paddingBottom: responsivePx(120).optional(),
     gap: z.number().int().min(0).max(120),
     dropdownBackground: hex,
     dropdownColor: hex,
@@ -562,7 +571,7 @@ const footerSchema = z.strictObject({
     columnGap: z.number().int().min(0).max(320),
     border: z.boolean(),
     borderColor: hex,
-    mobileColumns: z.enum(["one", "two"]),
+    mobileColumns: z.enum(["one", "two", "grouped"]),
     design: designSchema,
   }),
 });

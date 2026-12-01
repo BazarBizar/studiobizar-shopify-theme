@@ -116,7 +116,7 @@ export function ShopControls({
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
         <div className="flex items-center gap-3">
-          <label htmlFor="sort" className="text-secondary">
+          <label htmlFor="sort" className="text-h4 uppercase">
             sort by
           </label>
           <select
@@ -144,7 +144,7 @@ export function ShopControls({
 
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <div className="flex items-center gap-4">
-            <span className="text-secondary">view:</span>
+            <span className="text-h4 uppercase">view:</span>
             {VIEWS.map((option) => (
               <button
                 key={option}
@@ -152,8 +152,8 @@ export function ShopControls({
                 onClick={() => setFilters({ view: option, category: null, collection: null })}
                 aria-pressed={view === option}
                 className={cn(
-                  "text-secondary sb-underline",
-                  view === option && "font-medium",
+                  "text-h4 sb-underline uppercase",
+                  view === option && "underline underline-offset-4",
                 )}
               >
                 by {option}
@@ -162,7 +162,7 @@ export function ShopControls({
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="text-secondary">size:</span>
+            <span className="text-h4 uppercase">size:</span>
             {SIZES.map((option) => (
               <button
                 key={option}
@@ -171,8 +171,8 @@ export function ShopControls({
                 aria-pressed={size === option}
                 aria-label={SIZE_LABELS[option]}
                 className={cn(
-                  "text-secondary sb-underline uppercase",
-                  size === option ? "font-medium" : "opacity-60",
+                  "text-h4 sb-underline uppercase",
+                  size === option ? "underline underline-offset-4" : "opacity-60",
                 )}
               >
                 {option}
@@ -200,7 +200,7 @@ function Chip({
         type="button"
         onClick={onClick}
         aria-pressed={active}
-        className={cn("text-secondary sb-underline", active && "font-medium")}
+        className={cn("text-h4 sb-underline uppercase", active && "underline underline-offset-4")}
       >
         {children}
       </button>

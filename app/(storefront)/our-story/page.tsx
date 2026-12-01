@@ -43,7 +43,7 @@ export default async function OurStoryPage() {
         <h1 className="text-h1">{page?.title ?? "Our Story"}</h1>
 
         {blockOne && (
-          <div className="sb-prose mt-10 max-w-[44rem]" dangerouslySetInnerHTML={{ __html: blockOne }} />
+          <div className="sb-prose mt-10 max-w-[35.5625rem]" dangerouslySetInnerHTML={{ __html: blockOne }} />
         )}
       </Container>
 
@@ -52,7 +52,7 @@ export default async function OurStoryPage() {
       {blockTwo && (
         <Container className="pb-section">
           <h2 className="text-h2">Our Story</h2>
-          <div className="sb-prose mt-6 max-w-[44rem]" dangerouslySetInnerHTML={{ __html: blockTwo }} />
+          <div className="sb-prose mt-6 max-w-[35.5625rem]" dangerouslySetInnerHTML={{ __html: blockTwo }} />
         </Container>
       )}
 
