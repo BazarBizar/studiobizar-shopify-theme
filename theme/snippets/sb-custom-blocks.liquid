@@ -135,7 +135,7 @@
           {%- if b.title != blank -%}<h3 class="text-h3">{{ b.title | escape }}</h3>{%- endif -%}
           {%- if b.body != blank -%}<div class="sb-prose{% if b.title != blank %} mt-2{% endif %}" style="font-size: var(--fs-secondary);">{{ b.body }}</div>{%- endif -%}
           {%- if b.link_label != blank and b.link_url != blank -%}
-            <a href="{{ b.link_url }}" class="sb-underline text-button mt-4 inline-block uppercase">{{ b.link_label | escape }}</a>
+            <a href="{{ b.link_url }}" data-sb-button="text" class="sb-underline text-button mt-4 inline-block uppercase">{{ b.link_label | escape }}</a>
           {%- endif -%}
         {%- endcapture -%}
         {%- capture icon -%}
@@ -159,7 +159,7 @@
             {%- if b.title != blank -%}<h3 class="text-h3">{{ b.title | escape }}</h3>{%- endif -%}
             {%- if b.body != blank -%}<div class="sb-prose{% if b.title != blank %} mt-2{% endif %}" style="font-size: var(--fs-secondary);">{{ b.body }}</div>{%- endif -%}
             {%- if b.link_label != blank and b.link_url != blank -%}
-              <a href="{{ b.link_url }}" class="sb-underline text-button mt-4 inline-block uppercase">{{ b.link_label | escape }}</a>
+              <a href="{{ b.link_url }}" data-sb-button="text" class="sb-underline text-button mt-4 inline-block uppercase">{{ b.link_label | escape }}</a>
             {%- endif -%}
           </div>
         {%- endif -%}

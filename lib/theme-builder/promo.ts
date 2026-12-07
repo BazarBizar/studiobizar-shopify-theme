@@ -720,7 +720,7 @@ export function popupBlocksFromReady(settings: Record<string, unknown>): BlockVa
     ...(body ? [make("text", { body: richFromPlain(body), size: "small" })] : []),
     ...(settings.newsletter ? [make("newsletter")] : []),
     ...(button?.href && button.label
-      ? [make("button", { link: button, style: ["solid", "outline", "text"].includes(String(settings.buttonStyle)) ? settings.buttonStyle : "solid" })]
+      ? [make("button", { link: button, style: String(settings.buttonStyle) === "text" ? "text" : "outline" })]
       : []),
   ];
   // The bar along the bottom keeps its words and its button side by side.

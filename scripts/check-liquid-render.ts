@@ -621,6 +621,7 @@ const DESIGN_SAMPLE: DesignValue = {
   sides: { padLeft: { d: 64, m: 16 }, padRight: { d: 48 }, marginLeft: { m: 8 }, marginRight: { d: 40, m: 8 } },
   images: { ratio: "square", radius: 12, zoom: true },
   shadow: "medium",
+  animation: { effect: "rotate-in-down-left", duration: 900, delay: 200 },
   maxWidth: { d: 900 },
   minHeight: { d: 600, m: 400 },
   verticalAlign: "center",
@@ -698,7 +699,7 @@ async function designDrawn(tab: import("playwright").Page, label: "desktop" | "p
   const looks = await section.evaluate((root) => {
     const frame = root.querySelector<HTMLElement>("[data-sb-hsize]")!;
     const heading = frame.querySelector("h1, h2, h3")!;
-    const button = frame.querySelector<HTMLElement>('[data-sb-button="solid"]')!;
+    const button = frame.querySelector<HTMLElement>('[data-sb-button="outline"]')!;
     return {
       headingSize: getComputedStyle(heading).fontSize,
       headingFont: getComputedStyle(heading).fontFamily,

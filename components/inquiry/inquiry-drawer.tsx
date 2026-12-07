@@ -160,7 +160,7 @@ export function InquiryDrawer() {
                 <Link
                   href="/inquiry"
                   onClick={close}
-                  className="text-button flex h-7 items-center justify-center sm:h-[1.9375rem] border border-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
+                  data-sb-button="outline" className="text-button flex h-7 items-center justify-center sm:h-[1.9375rem] border border-foreground uppercase transition-colors hover:bg-foreground hover:text-background"
                 >
                   {texts["inquiry.reviewSend"]}
                 </Link>

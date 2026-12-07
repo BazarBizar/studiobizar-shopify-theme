@@ -38,6 +38,9 @@ function heading(s: S, align?: unknown): Draft[] {
   ];
 }
 
+/** Older sections stored "solid" for the outlined button; the builder now calls it "outline" ("filled" is the poured one). */
+const lookOf = (style: unknown) => (style === "filled" || style === "text" ? style : "outline");
+
 const button = (first: unknown, firstStyle: unknown, second?: unknown, secondStyle?: unknown): Draft[] =>
   hasLink(first) || hasLink(second)
     ? [
@@ -45,8 +48,8 @@ const button = (first: unknown, firstStyle: unknown, second?: unknown, secondSty
           type: "button",
           settings: {
             link: hasLink(first) ? first : second,
-            style: hasLink(first) ? firstStyle : secondStyle,
-            ...(hasLink(first) && hasLink(second) ? { second, secondStyle } : {}),
+            style: lookOf(hasLink(first) ? firstStyle : secondStyle),
+            ...(hasLink(first) && hasLink(second) ? { second, secondStyle: lookOf(secondStyle) } : {}),
           },
         },
       ]

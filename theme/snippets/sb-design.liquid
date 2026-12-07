@@ -622,6 +622,37 @@
       assign css = css | append: 'box-shadow:0 10px 24px rgb(0 0 0 / 0.16), 0 24px 64px rgb(0 0 0 / 0.18);'
   endcase
 
+  assign k = pre | append: 'anim'
+  assign v = st[k]
+  if v != blank and v != 'none'
+    assign v = v | escape
+    assign attrs = attrs | append: ' data-sb-anim="' | append: v | append: '"'
+  endif
+
+  assign dev = ''
+  assign k = pre | append: 'anim_duration'
+  assign v = st[k]
+  if v != blank and v > 0
+    assign v = v | at_least: 100 | at_most: 3000 | round
+    assign css = css | append: '--sb-anim-dur:' | append: v | append: 'ms;'
+    assign dev = dev | append: ' d'
+  endif
+  if dev != blank
+    assign attrs = attrs | append: ' data-sb-animdur'
+  endif
+
+  assign dev = ''
+  assign k = pre | append: 'anim_delay'
+  assign v = st[k]
+  if v != blank and v > 0
+    assign v = v | at_least: 0 | at_most: 3000 | round
+    assign css = css | append: '--sb-anim-delay:' | append: v | append: 'ms;'
+    assign dev = dev | append: ' d'
+  endif
+  if dev != blank
+    assign attrs = attrs | append: ' data-sb-animdelay'
+  endif
+
   assign dev = ''
   assign k = pre | append: 'max_width'
   assign v = st[k]

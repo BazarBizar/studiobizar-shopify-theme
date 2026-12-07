@@ -82,7 +82,9 @@ function restyle(id: string, style: Record<string, string>, attrs: Record<string
   const element = document.querySelector<HTMLElement>(`[data-section-id="${id}"]`);
   if (!element) return;
   for (const name of element.getAttributeNames()) {
-    if (name.startsWith("data-sb-") || name === "data-surface") element.removeAttribute(name);
+    // `data-sb-in` is the entrance animation's "already arrived" mark, not a design value:
+    // dropping it would hide the section again after every edit.
+    if ((name.startsWith("data-sb-") && name !== "data-sb-in") || name === "data-surface") element.removeAttribute(name);
   }
   for (const [name, value] of Object.entries(attrs)) {
     if (/^data-(sb-[a-z0-9-]+|surface)$/.test(name)) element.setAttribute(name, value);
@@ -111,6 +113,11 @@ export function PreviewBridge() {
    * sending, so the one whose newest values are known here.
    */
   const lastStyle = useRef<{ id: string; style: Record<string, string>; attrs: Record<string, string> } | null>(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-sb-preview", "");
+    return () => document.documentElement.removeAttribute("data-sb-preview");
+  }, []);
 
   useEffect(() => {
     const origin = window.location.origin;

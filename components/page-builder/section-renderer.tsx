@@ -61,9 +61,9 @@ function draw(item: Loaded, context: SectionContext): React.ReactNode {
   }
 }
 
-function framed(section: SectionInstance, element: React.ReactNode, settings: UniversalSettings) {
+function framed(section: SectionInstance, element: React.ReactNode, settings: UniversalSettings, defaultAnimation = false) {
   return (
-    <SectionFrame key={section.id} id={section.id} type={section.type} settings={settings}>
+    <SectionFrame key={section.id} id={section.id} type={section.type} settings={settings} defaultAnimation={defaultAnimation}>
       <SectionBoundary id={section.id}>{element}</SectionBoundary>
     </SectionFrame>
   );
@@ -73,7 +73,16 @@ const sitsUnderHeading = (section: SectionInstance | undefined) =>
   (section?.settings as { placement?: unknown } | undefined)?.placement === "heading";
 
 /** A list of sections — a page's, or the Theme Builder's under the header and in the footer. */
-export async function SectionRenderer({ sections, context }: { sections: SectionInstance[]; context: RenderContext }) {
+export async function SectionRenderer({
+  sections,
+  context,
+  defaultAnimation = false,
+}: {
+  sections: SectionInstance[];
+  context: RenderContext;
+  /** A page's sections slide up as they arrive unless their design says otherwise (the first one does not). */
+  defaultAnimation?: boolean;
+}) {
   // A cropped photo becomes just its cropped part here, before any component sees it.
   const visible = sections.filter((section) => section.visible).map((section) => withCrops(section));
   const loaded = await Promise.all(visible.map((section) => load(section, context)));
@@ -98,13 +107,13 @@ export async function SectionRenderer({ sections, context }: { sections: Section
         : null;
 
       const heading = draw(item, { ...context, id: item.section.id, inline: false, children });
-      if (heading) out.push(framed(item.section, heading, item.section.settings as UniversalSettings));
+      if (heading) out.push(framed(item.section, heading, item.section.settings as UniversalSettings, defaultAnimation && out.length > 0));
       index += 1;
       continue;
     }
 
     const element = draw(item, { ...context, id: item.section.id, inline: false, first: out.length === 0 });
-    if (element) out.push(framed(item.section, element, item.section.settings as UniversalSettings));
+    if (element) out.push(framed(item.section, element, item.section.settings as UniversalSettings, defaultAnimation && out.length > 0));
   }
 
   return <>{out}</>;

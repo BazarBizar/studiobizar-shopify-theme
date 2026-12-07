@@ -393,7 +393,7 @@ const productCollection = renderer<"product_collection", Awaited<ReturnType<type
           products={data.products}
           viewAllHref={s.viewAll ? `/collections/${data.collection.handle}` : undefined}
           viewAllLabel={pick(s.viewAllLabel, "view all")}
-          viewAllPlacement={s.viewAllPlacement}
+          viewAllVariant={s.viewAllStyle}
           view={carouselView(s, DESIGNED.row)}
         />
       </Look>
@@ -432,7 +432,7 @@ const productRecommendations = renderer<"product_recommendations", Awaited<Retur
           products={data.products}
           viewAllHref={s.viewAll ? "/shop" : undefined}
           viewAllLabel={pick(s.viewAllLabel, "view all")}
-          viewAllPlacement={s.viewAllPlacement}
+          viewAllVariant={s.viewAllStyle}
           view={carouselView(s, DESIGNED.row)}
         />
       </Look>
@@ -731,7 +731,7 @@ const projectFeatured = renderer<"project_featured", Awaited<ReturnType<typeof l
           products={data.products}
           viewAllHref={s.viewAll ? "/shop" : undefined}
           viewAllLabel={pick(s.viewAllLabel, "view all")}
-          viewAllPlacement={s.viewAllPlacement}
+          viewAllVariant={s.viewAllStyle}
           view={carouselView(s, DESIGNED.row)}
         />
       </Look>

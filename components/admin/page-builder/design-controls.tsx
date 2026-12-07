@@ -13,7 +13,9 @@ import { Label } from "@/components/admin/ui/label";
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/admin/ui/select";
@@ -21,6 +23,8 @@ import { Switch } from "@/components/admin/ui/switch";
 import {
   ALIGNMENT_LABEL,
   ALIGNMENTS,
+  ANIMATIONS,
+  ANIMATION_GROUPS,
   contrastRatio,
   DEVICE_LABELS,
   DEVICES,
@@ -32,15 +36,21 @@ import {
   IMAGE_FOCUS,
   IMAGE_FOCUS_LABEL,
   IMAGE_RATIOS,
+  DEFAULT_ANIMATION,
+  DEFAULT_ANIMATION_MS,
+  MAX_ANIMATION_MS,
+  MIN_ANIMATION_MS,
   MAX_CUSTOM_RATIO,
   MAX_IMAGE_HEIGHT,
   MAX_IMAGE_WIDTH,
   MIN_IMAGE_SIZE,
   OWN_RATIO,
   inheritedFrom,
+  normalizeEffect,
   resolveResponsive,
   setAt,
   TEXT_TRANSFORMS,
+  type AnimationEffect,
   type DesignValue,
   type Device,
   type FontId,
@@ -188,6 +198,15 @@ export function DesignControls({
             />
           </Part>
         )}
+      {has("animation") && (
+        <Part
+          title="Animation"
+          changed={changed(["animation"])}
+          defaultOpen={open.includes("animation")}
+        >
+          <AnimationPart get={get} set={set} />
+        </Part>
+      )}
       {has("visibility") && (
         <Part
           title="Show on devices"
@@ -1056,6 +1075,83 @@ function LayoutPart({
           }
         />
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * How the section arrives as it scrolls into view (or at page load, if it is already
+ * there). The speed and the wait are offered only once an effect is chosen — with
+ * none, there is nothing for them to do.
+ */
+function AnimationPart({ get, set }: PartProps) {
+  const current = get(["animation"]) as DesignValue["animation"];
+  // Unset is "Default"; an effect of `none` is the editor's own choice to have no animation.
+  const effect = current ? normalizeEffect(current.effect) : null;
+  const shown = effect ?? "default";
+  const chosen = effect !== null && effect !== "none";
+  return (
+    <div className="space-y-4">
+      <Row label="When it comes into view">
+        <Select
+          value={shown}
+          onValueChange={(next) =>
+            set(["animation"], next === "default" ? undefined : { ...current, effect: next as AnimationEffect })
+          }
+        >
+          <SelectTrigger className="h-8 w-full text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="default" className="text-xs">
+              Default ({ANIMATIONS[DEFAULT_ANIMATION]})
+            </SelectItem>
+            <SelectItem value="none" className="text-xs">
+              None
+            </SelectItem>
+            {ANIMATION_GROUPS.map((group) => (
+              <SelectGroup key={group.label}>
+                <SelectLabel className="text-[10px]">{group.label}</SelectLabel>
+                {group.effects.map(([id, label]) => (
+                  <SelectItem key={id} value={id} className="text-xs">
+                    {label}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            ))}
+          </SelectContent>
+        </Select>
+      </Row>
+      {chosen ? (
+        <>
+          <Slider
+            label="How long it takes"
+            unit="ms"
+            min={MIN_ANIMATION_MS}
+            max={MAX_ANIMATION_MS}
+            step={100}
+            value={get(["animation", "duration"]) as number | undefined}
+            placeholder={String(DEFAULT_ANIMATION_MS)}
+            onChange={(next) => set(["animation", "duration"], next)}
+          />
+          <Slider
+            label="Wait before it starts"
+            hint="Give neighbouring sections different waits and they arrive one after another."
+            unit="ms"
+            min={0}
+            max={2000}
+            step={100}
+            value={get(["animation", "delay"]) as number | undefined}
+            placeholder="0"
+            onChange={(next) => set(["animation", "delay"], next)}
+          />
+        </>
+      ) : null}
+      <p className="text-muted-foreground text-[11px]">
+        {shown === "default"
+          ? "Sections slide up as they come into view; the first one on a page and the header and footer stay still."
+          : "It plays once, the first time it is on screen. Visitors who prefer less motion see none."}
+      </p>
     </div>
   );
 }

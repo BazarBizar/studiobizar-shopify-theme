@@ -47,7 +47,7 @@ export function BuilderPage({
     <PageShell surface={doc.page.surface} footerSurface={doc.page.footerSurface} theme={theme}>
       {!hasHeading && <h1 className="sr-only">{title}</h1>}
       {before}
-      <SectionRenderer sections={doc.sections} context={{ pageTitle: title, preview, record }} />
+      <SectionRenderer sections={doc.sections} context={{ pageTitle: title, preview, record }} defaultAnimation />
     </PageShell>
   );
 }

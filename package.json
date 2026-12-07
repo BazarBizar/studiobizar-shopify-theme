@@ -56,6 +56,7 @@
     "setup:site-identity": "node --env-file=.env scripts/add-site-identity.mjs",
     "setup:webhooks": "node --env-file=.env scripts/setup-webhooks.mjs",
     "audit:page-builder": "tsx scripts/audit-page-builder.ts",
+    "audit:page-builder-save": "tsx scripts/audit-page-builder-save.ts",
     "check:templates": "tsx scripts/check-templates.ts",
     "check:shop-categories": "tsx scripts/check-shop-categories.ts",
     "check:site-texts": "tsx scripts/check-site-texts.ts",

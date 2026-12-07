@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { SectionIcon } from "@/components/sections/section-icon";
+import type { ButtonVariant } from "@/components/ui/button";
 import type { ShopifyImage } from "@/lib/shopify/types";
 import { cn } from "@/lib/utils/cn";
 
@@ -32,6 +33,7 @@ export function Multicolumn({
   headingAlign,
   columns,
   button,
+  buttonStyle = "outline",
   media,
   ratio,
   columnsDesktop,
@@ -45,6 +47,7 @@ export function Multicolumn({
   headingAlign: "left" | "center";
   columns: Column[];
   button: LandingLink | null;
+  buttonStyle?: ButtonVariant;
   media: "image" | "icon" | "none";
   ratio: Ratio;
   columnsDesktop: keyof typeof DESKTOP;
@@ -97,14 +100,14 @@ export function Multicolumn({
             {column.title.trim() && <h3 className="text-h3">{column.title}</h3>}
             <Prose html={column.html} size="secondary" className="mt-3" />
             {column.link?.href && column.link.label && (
-              <Link href={column.link.href} className="sb-underline text-button mt-5 uppercase">
+              <Link href={column.link.href} data-sb-button="text" className="sb-underline text-button mt-5 uppercase">
                 {column.link.label}
               </Link>
             )}
           </li>
         ))}
       </ul>
-      <Buttons primary={button} primaryStyle="outline" align={headingAlign} className="mt-12" />
+      <Buttons primary={button} primaryStyle={buttonStyle} align={headingAlign} className="mt-12" />
     </div>
   );
 }

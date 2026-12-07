@@ -127,12 +127,12 @@ export default async function HomePage() {
 
       <ProjectCards title="Selected Projects" href="/projects" projects={projects}>
         {projectsIntroHtml && (
-          <div className="mt-section-sm">
+          <div>
             <IntroBody
-              title="Selected Project"
+              title=""
               html={projectsIntroHtml}
               href="/projects"
-              label="view all projects"
+              label="view all"
             />
           </div>
         )}

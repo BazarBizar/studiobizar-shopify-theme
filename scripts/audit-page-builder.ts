@@ -410,6 +410,7 @@ const EXPLAINED: { section: string; field: RegExp; where?: "Next" | "Liquid"; pr
   { section: "*", field: /Show at most|How many/, problem: /look the same/, why: "a limit: the lowest one changes the page; the highest equals the default because the store holds fewer entries" },
   { section: "collection_grid", field: /^Collections$/, why: "the store's signature collections are the same as the listed ones" },
   { section: "testimonials", field: /Show a “show more” button/, why: "needs its link too — the form says so" },
+  { section: "testimonials", field: /Show more button style/, why: "styles the show-more button, which the example leaves off (it needs its link)" },
   { section: "testimonials", field: /Heading alignment/, why: "that preset has no heading" },
   { section: "custom_section", field: /Second button style/, why: "styles the second button, which the example leaves empty" },
   { section: "custom_section", field: /Heading level|Width on tablets/, why: "“Auto” resolves to the option it was compared with" },

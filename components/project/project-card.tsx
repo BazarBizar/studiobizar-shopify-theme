@@ -17,10 +17,13 @@ export function ProjectCard({
   project,
   view = "m",
   priority = false,
+  bare = false,
 }: {
   project: ProjectCardType;
   view?: "l" | "m";
   priority?: boolean;
+  /** Picture only, landscape, no caption — the landing page's "Selected Projects" strip. */
+  bare?: boolean;
 }) {
   const image = project.cardImage ?? project.heroImage;
   const large = view === "l";
@@ -29,7 +32,9 @@ export function ProjectCard({
     <article>
       <Link href={`/projects/${project.handle}`} className="group block">
         <div
-          className={`relative aspect-[3/4] overflow-hidden bg-foreground/5 ${large ? "sm:aspect-[5/3]" : "sm:aspect-[2/3]"}`}
+          className={`relative overflow-hidden bg-foreground/5 ${
+            bare ? "aspect-[3/2]" : `aspect-[3/4] ${large ? "sm:aspect-[5/3]" : "sm:aspect-[2/3]"}`
+          }`}
         >
           {image && (
             <Image
@@ -43,8 +48,8 @@ export function ProjectCard({
           )}
         </div>
 
-        <h2 className={`mt-3 ${large ? "text-h2" : "text-h3"}`}>{project.title}</h2>
-        {project.location && (
+        {!bare && <h2 className={`mt-3 ${large ? "text-h2" : "text-h3"}`}>{project.title}</h2>}
+        {!bare && project.location && (
           <p className="text-secondary mt-1 text-muted italic">{project.location}</p>
         )}
       </Link>

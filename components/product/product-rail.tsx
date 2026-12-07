@@ -1,4 +1,5 @@
-import { ButtonLink } from "@/components/ui/button";
+import { RowHeading } from "@/components/sections/row-heading";
+import { ButtonLink, type ButtonVariant } from "@/components/ui/button";
 
 import { ProductCard } from "@/components/product/product-card";
 import { Carousel } from "@/components/ui/carousel";
@@ -12,23 +13,25 @@ import type { ProductCard as ProductCardType } from "@/lib/shopify/types";
  *
  * The `view all` button sits under the row, left-aligned on the gutter, 40px below
  * the card text — Figma's "New In" / "Monthly Selection" (button at y550 of a 581px
- * group). `viewAllPlacement` is still accepted because saved pages carry it, but
- * "heading" (the old beside-the-heading layout, which does not exist in the design)
- * now draws the same as "below".
+ * group).
  */
 export function ProductRail({
   title,
+  intro,
+  align,
   products,
   viewAllHref,
   viewAllLabel = "view all",
+  viewAllVariant = "outline",
   view,
 }: {
   title: string;
+  intro?: string;
+  align?: "left" | "center";
   products: ProductCardType[];
   viewAllHref?: string;
   viewAllLabel?: string;
-  /** Kept for saved pages; both values draw the Figma layout (see above). */
-  viewAllPlacement?: "below" | "heading";
+  viewAllVariant?: ButtonVariant;
   /** The builder's carousel settings; absent: the row as designed. */
   view?: CarouselView;
 }) {
@@ -36,7 +39,7 @@ export function ProductRail({
 
   return (
     <Container className="pb-section">
-      <h2 className="text-h2 mb-[25px]">{title}</h2>
+      <RowHeading title={title} intro={intro} align={align} />
 
       <Carousel ariaLabel={title} perView={view?.perView} step={view?.step}>
         {products.map((product) => (
@@ -46,7 +49,7 @@ export function ProductRail({
 
       {viewAllHref && (
         <div className="mt-10">
-          <ButtonLink href={viewAllHref}>
+          <ButtonLink href={viewAllHref} variant={viewAllVariant}>
             {viewAllLabel}
           </ButtonLink>
         </div>

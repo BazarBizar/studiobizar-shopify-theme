@@ -1,5 +1,5 @@
 import type { StyleSettings, UniversalSettings } from "@/lib/page-builder/define-section";
-import { designStyle } from "@/lib/page-builder/design";
+import { DEFAULT_ANIMATION, designStyle } from "@/lib/page-builder/design";
 import { HEX_COLOR } from "@/lib/page-builder/fields";
 import { cn } from "@/lib/utils/cn";
 
@@ -106,16 +106,24 @@ export function SectionFrame({
   id,
   type,
   settings,
+  defaultAnimation = false,
   children,
 }: {
   id: string;
   type: string;
   settings: UniversalSettings;
+  /** Slide the section up as it arrives when its design does not choose an animation. */
+  defaultAnimation?: boolean;
   children: React.ReactNode;
 }) {
   const painted = settings.surface !== "inherit";
   const { style, padded } = frameStyle(settings);
-  const designed = designStyle(settings.design);
+  // `animation` unset = "Default"; `{ effect: "none" }` = the editor turned it off.
+  const designed = designStyle(
+    defaultAnimation && settings.design?.animation === undefined
+      ? { ...settings.design, animation: { effect: DEFAULT_ANIMATION } }
+      : settings.design,
+  );
 
   return (
     <div

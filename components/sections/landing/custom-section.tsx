@@ -286,7 +286,7 @@ function blockContent(
           {s.title.trim() && <h3 className="text-h3">{s.title}</h3>}
           <Prose html={html} size="secondary" className={cn(s.title.trim() && "mt-2")} />
           {link && (
-            <Anchor href={link.href} className="sb-underline text-button mt-4 inline-block uppercase">
+            <Anchor href={link.href} data-sb-button="text" className="sb-underline text-button mt-4 inline-block uppercase">
               {link.label}
             </Anchor>
           )}
@@ -323,7 +323,7 @@ function blockContent(
           {s.title.trim() && <h3 className="text-h3">{s.title}</h3>}
           <Prose html={html} size="secondary" className={cn(s.title.trim() && "mt-2")} />
           {link && (
-            <Anchor href={link.href} className="sb-underline text-button mt-4 inline-block uppercase">
+            <Anchor href={link.href} data-sb-button="text" className="sb-underline text-button mt-4 inline-block uppercase">
               {link.label}
             </Anchor>
           )}

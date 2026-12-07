@@ -1,4 +1,5 @@
 import { defineSection, HIDE_ON_OPTIONS } from "./define-section";
+import { buttonStyleField } from "./button-fields";
 import {
   block,
   blocks,
@@ -41,12 +42,6 @@ import { SECTION_ICONS } from "./icons";
 /* -------------------------------------------------------------------------- *
  * Shared choices
  * -------------------------------------------------------------------------- */
-
-const BUTTON_STYLES = [
-  { value: "solid", label: "Filled" },
-  { value: "outline", label: "Outlined" },
-  { value: "text", label: "Underlined text" },
-] as const;
 
 const ALIGN = [
   { value: "left", label: "Left" },
@@ -250,9 +245,9 @@ const buttonBlock = block(
   "Button",
   [
     link("link", "Button", { required: true }),
-    select("style", "Style", BUTTON_STYLES, { display: "buttons" }),
+    buttonStyleField("style", "Button style"),
     link("second", "Second button", { help: "Optional — shown beside the first." }),
-    select("secondStyle", "Second button style", BUTTON_STYLES, { default: "outline", display: "buttons" }),
+    buttonStyleField("secondStyle", "Second button style"),
     toggle("stretch", "Full width on phones", { ...LOOK }),
     ...placement(),
     design("design", "Button look", { ...LOOK, parts: ["typography", "buttons"], targets: ["button"], nextOnly: true }),

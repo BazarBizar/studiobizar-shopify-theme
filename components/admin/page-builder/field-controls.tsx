@@ -187,6 +187,7 @@ export function FieldControl({ field, value, onChange, inputId, collections }: C
           label={field.label}
           max={field.max}
           captions={field.captions}
+          crop={field.crop}
         />
       );
 
@@ -617,12 +618,14 @@ function ImageListField({
   label,
   max,
   captions,
+  crop,
 }: {
   value: CaptionedImageValue[];
   onChange: (value: CaptionedImageValue[]) => void;
   label: string;
   max: number;
   captions: boolean;
+  crop: boolean;
 }) {
   const [open, setOpen] = React.useState(false);
   const update = (index: number, item: CaptionedImageValue) => {
@@ -653,7 +656,7 @@ function ImageListField({
                   />
                 </label>
               )}
-              <CropButton image={item.image} onChange={(image) => update(index, { ...item, image })} />
+              {crop && <CropButton image={item.image} onChange={(image) => update(index, { ...item, image })} />}
               <AltInput image={item.image} label={`${label} ${index + 1}`} onChange={(image) => update(index, { ...item, image })} />
             </>
           ),

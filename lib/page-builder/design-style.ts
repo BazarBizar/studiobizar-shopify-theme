@@ -118,6 +118,125 @@ export const SHADOWS = {
 export type ShadowId = keyof typeof SHADOWS;
 
 /**
+ * How a section arrives when it scrolls into view, or when the page loads with it
+ * already in view — the entrance animations of Elementor, by the same names. `Up` comes
+ * from below, `Down` from above, `Left` and `Right` from that side. Drawn by
+ * `styles/sb-design.css` in both builds (keyframes, one set of custom properties per
+ * effect); the reveal itself — adding `data-sb-in` once it is on screen — is
+ * `components/page-builder/reveal.tsx` in Next and `theme/assets/sb-sections.js` in the
+ * theme.
+ *
+ * Distances and angles are gentler than Elementor's own: a whole section is far larger
+ * than the button or heading its animations were drawn for.
+ */
+export const ANIMATION_GROUPS = [
+  {
+    label: "Fade In",
+    effects: [
+      ["fade-in", "Fade In"],
+      ["fade-in-down", "Fade In Down"],
+      ["fade-in-left", "Fade In Left"],
+      ["fade-in-right", "Fade In Right"],
+      ["fade-in-up", "Fade In Up"],
+    ],
+  },
+  {
+    label: "Zoom In",
+    effects: [
+      ["zoom-in", "Zoom In"],
+      ["zoom-in-down", "Zoom In Down"],
+      ["zoom-in-left", "Zoom In Left"],
+      ["zoom-in-right", "Zoom In Right"],
+      ["zoom-in-up", "Zoom In Up"],
+    ],
+  },
+  {
+    label: "Bounce In",
+    effects: [
+      ["bounce-in", "Bounce In"],
+      ["bounce-in-down", "Bounce In Down"],
+      ["bounce-in-left", "Bounce In Left"],
+      ["bounce-in-right", "Bounce In Right"],
+      ["bounce-in-up", "Bounce In Up"],
+    ],
+  },
+  {
+    label: "Slide In",
+    effects: [
+      ["slide-in-down", "Slide In Down"],
+      ["slide-in-left", "Slide In Left"],
+      ["slide-in-right", "Slide In Right"],
+      ["slide-in-up", "Slide In Up"],
+    ],
+  },
+  {
+    label: "Rotate In",
+    effects: [
+      ["rotate-in", "Rotate In"],
+      ["rotate-in-down-left", "Rotate In Down Left"],
+      ["rotate-in-down-right", "Rotate In Down Right"],
+      ["rotate-in-up-left", "Rotate In Up Left"],
+      ["rotate-in-up-right", "Rotate In Up Right"],
+    ],
+  },
+  {
+    label: "More",
+    effects: [
+      ["light-speed-in-left", "Light Speed In Left"],
+      ["light-speed-in-right", "Light Speed In Right"],
+      ["flip-in-x", "Flip In X"],
+      ["flip-in-y", "Flip In Y"],
+      ["roll-in", "Roll In"],
+    ],
+  },
+] as const;
+
+type GroupedEffect = (typeof ANIMATION_GROUPS)[number]["effects"][number][0];
+/** The same list, plainly typed for the loops below. */
+const EFFECT_ROWS: readonly { label: string; effects: readonly (readonly [string, string])[] }[] = ANIMATION_GROUPS;
+export type AnimationEffect = "none" | GroupedEffect;
+
+/** Every effect and its name, "none" first. */
+export const ANIMATIONS: Record<AnimationEffect, string> = {
+  none: "None",
+  ...(Object.fromEntries(EFFECT_ROWS.flatMap((group) => group.effects)) as Record<GroupedEffect, string>),
+};
+
+/** The group an effect is listed under in a menu. */
+export const ANIMATION_GROUP_OF: Record<GroupedEffect, string> = Object.fromEntries(
+  EFFECT_ROWS.flatMap((group) => group.effects.map(([id]) => [id, group.label])),
+) as Record<GroupedEffect, string>;
+
+/** The first, simpler names (stored by anyone who chose an effect before the full list). */
+export const LEGACY_ANIMATIONS = {
+  fade: "fade-in",
+  up: "fade-in-up",
+  down: "fade-in-down",
+  left: "fade-in-left",
+  right: "fade-in-right",
+  zoom: "zoom-in",
+} as const;
+
+/** A stored effect → one in the list. Unknown: `none`. */
+export function normalizeEffect(effect: string): AnimationEffect {
+  if (effect in LEGACY_ANIMATIONS) return LEGACY_ANIMATIONS[effect as keyof typeof LEGACY_ANIMATIONS];
+  return effect in ANIMATIONS ? (effect as AnimationEffect) : "none";
+}
+
+/**
+ * What a section does when its design says nothing about animation: slide up. Choosing
+ * "None" stores `{ effect: "none" }`, which is not the same as unset. Applied by
+ * `SectionFrame` to a page's sections (not to a header or footer, and not to the first
+ * section on the page — the one the visitor sees before anything has loaded).
+ */
+export const DEFAULT_ANIMATION: AnimationEffect = "fade-in-up";
+
+/** ms — the longest a reveal may take or wait. */
+export const MIN_ANIMATION_MS = 100;
+export const MAX_ANIMATION_MS = 3000;
+export const DEFAULT_ANIMATION_MS = 700;
+
+/**
  * Image shapes, as CSS aspect ratios, by orientation. The first four ids predate the
  * orientations and are kept as they are stored (`portrait` is 4:5, `landscape` 3:2,
  * `wide` 16:9).
@@ -274,6 +393,15 @@ export type DesignValue = {
     radius?: number;
     /** A slow zoom when the pointer is over a photograph. */
     zoom?: boolean;
+  };
+  /** How it arrives as it comes into view — see `ANIMATIONS`. Unset or `none`: it is simply there. */
+  animation?: {
+    /** A name from `ANIMATIONS` (or one of the first names, `LEGACY_ANIMATIONS`). */
+    effect: AnimationEffect | keyof typeof LEGACY_ANIMATIONS;
+    /** ms — how long the arrival takes. Unset: 700. */
+    duration?: number;
+    /** ms — a wait before it starts, to stagger neighbours. Unset: none. */
+    delay?: number;
   };
   /** 10–100 % */
   opacity?: number;
@@ -496,6 +624,20 @@ export function designStyle(value: DesignValue | undefined): {
   each("minh", "--sb-minh", value.minHeight, (v) => `${v}px`);
   if (value.minHeight && value.verticalAlign) {
     attrs["data-sb-valign"] = value.verticalAlign;
+  }
+
+  const animation = value.animation;
+  const effect = animation ? normalizeEffect(animation.effect) : "none";
+  if (animation && effect !== "none") {
+    attrs["data-sb-anim"] = effect;
+    if (animation.duration) {
+      style["--sb-anim-dur"] = `${animation.duration}ms`;
+      attrs["data-sb-animdur"] = "";
+    }
+    if (animation.delay) {
+      style["--sb-anim-delay"] = `${animation.delay}ms`;
+      attrs["data-sb-animdelay"] = "";
+    }
   }
 
   const hidden = DEVICES.filter((device) => value.hide?.[device]);

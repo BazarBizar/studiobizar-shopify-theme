@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
+import { Reveal } from "@/components/page-builder/reveal";
 import { Providers } from "@/components/providers";
 import { SiteTextsProvider } from "@/components/site-texts";
 import { getSiteIdentity, getSiteTexts } from "@/lib/shopify";
@@ -20,7 +21,10 @@ export default async function StorefrontLayout({ children }: LayoutProps<"/">) {
   const texts = await getSiteTexts();
   return (
     <Providers>
-      <SiteTextsProvider texts={texts}>{children}</SiteTextsProvider>
+      <SiteTextsProvider texts={texts}>
+        {children}
+        <Reveal />
+      </SiteTextsProvider>
     </Providers>
   );
 }

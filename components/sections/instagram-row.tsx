@@ -24,7 +24,10 @@ export function InstagramRow({
   fallback,
   max,
   view,
+  ratio = "1:1",
 }: {
+  /** The shape of every tile, "width:height" — square unless the builder says otherwise. */
+  ratio?: string;
   posts: InstagramPost[];
   fallback: CaptionedImage[];
   /** The builder's "Show at most". */
@@ -56,7 +59,10 @@ export function InstagramRow({
               : (tile.image!.altText ?? tile.caption ?? "");
 
             const media = (
-              <div className="relative aspect-square overflow-hidden bg-foreground/10">
+              <div
+                className="relative overflow-hidden bg-foreground/10"
+                style={{ aspectRatio: ratio.replace(":", " / ") }}
+              >
                 <Image
                   src={src}
                   alt={alt}

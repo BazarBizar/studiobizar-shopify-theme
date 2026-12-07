@@ -1,4 +1,6 @@
 import { carouselMaxField, carouselViewFields, showMoreLinkField } from "./carousel";
+import { introFields } from "./text-fields";
+import { buttonStyleField } from "./button-fields";
 import { defineSection, OWN_GROUND } from "./define-section";
 import {
   block,
@@ -51,12 +53,6 @@ const SOURCES = {
 } as const;
 
 /** The three weights `components/ui/button.tsx` defines, and no others. */
-const BUTTON_STYLES = [
-  { value: "outline", label: "Outlined" },
-  { value: "solid", label: "Filled" },
-  { value: "text", label: "Underlined text" },
-] as const;
-
 /**
  * The sections an operator can put on a builder page — each one a band that
  * already exists on the storefront, with the settings its component already
@@ -266,7 +262,7 @@ export const textBlock = defineSection({
     text("title", "Heading", { required: true }),
     richText("body", "Text"),
     link("link", "Button"),
-    select("buttonStyle", "Button style", BUTTON_STYLES),
+    buttonStyleField("buttonStyle"),
     select(
       "textStyle",
       "Text style",
@@ -324,7 +320,7 @@ export const richTextSection = defineSection({
             { value: "lead", label: "Large — heading size" },
           ]),
         ]),
-        block("button", "Button", [link("link", "Button", { required: true }), select("style", "Style", BUTTON_STYLES)]),
+        block("button", "Button", [link("link", "Button", { required: true }), buttonStyleField("style", "Button style")]),
       ],
     }),
     select(
@@ -356,6 +352,7 @@ export const itemList = defineSection({
   category: "Text & media",
   fields: [
     text("title", "Heading"),
+    ...introFields(),
     select("source", "Items", [
       { value: "custom", label: "Items I write" },
       { value: "services", label: "The services list" },
@@ -379,6 +376,7 @@ export const faq = defineSection({
   category: "Text & media",
   fields: [
     text("title", "Heading", { when: { field: "placement", is: ["band"] } }),
+    ...introFields({ field: "placement", is: ["band"] }),
     select("source", "Questions", [
       { value: "custom", label: "Questions I write" },
       { value: "all", label: "All FAQ entries" },
@@ -421,7 +419,7 @@ export const mediaText = defineSection({
     richText("body", "Text"),
     image("image", "Image", { required: true }),
     link("link", "Button"),
-    select("buttonStyle", "Button style", BUTTON_STYLES),
+    buttonStyleField("buttonStyle"),
     select(
       "align",
       "Image position",
@@ -489,6 +487,7 @@ export const productRail = defineSection({
   category: "Catalogue",
   fields: [
     text("title", "Heading", { required: true }),
+    ...introFields(),
     select("source", "Products from", [
       { value: "collection", label: "A collection" },
       { value: "products", label: "Products I choose" },
@@ -510,18 +509,9 @@ export const productRail = defineSection({
     }),
     ...carouselViewFields(),
     toggle("viewAll", "Show “view all”", { default: true }),
-    showMoreLinkField(
+    ...showMoreLinkField(
       "Its text and link. Empty: “view all”, to the collection — with products you choose, give it a link.",
       { field: "viewAll", is: [true] },
-    ),
-    select(
-      "viewAllPlacement",
-      "“View all” position",
-      [
-        { value: "below", label: "Under the row" },
-        { value: "heading", label: "Beside the heading" },
-      ],
-      { group: "advanced", when: { field: "viewAll", is: [true] } },
     ),
   ],
   summaryKey: "title",
@@ -532,7 +522,7 @@ export const productMosaic = defineSection({
   label: "Product mosaic",
   description: "Ten products from a collection in the mosaic used on collection pages.",
   category: "Catalogue",
-  fields: [text("title", "Heading"), collection("collection", "Collection", { required: true })],
+  fields: [text("title", "Heading"), ...introFields(), collection("collection", "Collection", { required: true })],
   summaryKey: "title",
 });
 
@@ -543,6 +533,7 @@ export const collectionCarousel = defineSection({
   category: "Catalogue",
   fields: [
     text("title", "Heading", { required: true, default: "Signature Collections" }),
+    ...introFields(),
     select("source", "Collections", [
       { value: "signature", label: "Signature collections" },
       { value: "picked", label: "Collections I choose" },
@@ -555,7 +546,7 @@ export const collectionCarousel = defineSection({
     carouselMaxField(12),
     ...carouselViewFields(),
     toggle("viewAll", "Show “view all”", { default: true }),
-    showMoreLinkField("Its text and link. Empty: “view all”, to all collections.", { field: "viewAll", is: [true] }),
+    ...showMoreLinkField("Its text and link. Empty: “view all”, to all collections.", { field: "viewAll", is: [true] }),
     ...collectionTextFields(),
     ...cardFields({ columns: false, names: false }),
   ],
@@ -572,6 +563,7 @@ export const projectCarousel = defineSection({
   category: "Catalogue",
   fields: [
     text("title", "Heading", { required: true, default: "Selected Projects" }),
+    ...introFields(),
     select("source", "Projects", [
       { value: "selected", label: "Projects marked as selected" },
       { value: "all", label: "All projects, in order" },
@@ -579,7 +571,7 @@ export const projectCarousel = defineSection({
     carouselMaxField(8),
     ...carouselViewFields(),
     toggle("viewAll", "Show “view all”", { default: true }),
-    showMoreLinkField("Its text and link. Empty: “view all”, to the projects page.", { field: "viewAll", is: [true] }),
+    ...showMoreLinkField("Its text and link. Empty: “view all”, to the projects page.", { field: "viewAll", is: [true] }),
   ],
   summaryKey: "title",
   source: () => SOURCES.projects,
@@ -610,6 +602,7 @@ export const projectCards = defineSection({
     text("introTitle", "Intro heading", { help: "Optional text under the cards, in the same section." }),
     richText("introBody", "Intro text"),
     link("introLink", "Intro button"),
+    buttonStyleField("introStyle", "Intro button style"),
   ],
   summaryKey: "title",
   source: () => SOURCES.projects,
@@ -622,6 +615,7 @@ export const productGrid = defineSection({
   category: "Catalogue",
   fields: [
     text("title", "Heading"),
+    ...introFields(),
     select("source", "Products from", [
       { value: "collection", label: "A collection" },
       { value: "products", label: "Products I choose" },
@@ -641,6 +635,7 @@ export const collectionGrid = defineSection({
   category: "Catalogue",
   fields: [
     text("title", "Heading"),
+    ...introFields(),
     select("source", "Collections", [
       { value: "listed", label: "All collections" },
       { value: "signature", label: "Signature collections" },
@@ -661,6 +656,7 @@ export const designerGrid = defineSection({
   category: "Catalogue",
   fields: [
     text("title", "Heading", { when: { field: "placement", is: ["band"] } }),
+    ...introFields({ field: "placement", is: ["band"] }),
     number("limit", "How many", { min: 4, max: 200, default: 12 }),
     PLACEMENT_FIELD,
     toggle("showStudio", "Show the studio under the name", { default: true, group: "layout" }),
@@ -678,6 +674,7 @@ export const gallery = defineSection({
   category: "Images",
   fields: [
     text("title", "Heading", { when: { field: "placement", is: ["band"] } }),
+    ...introFields({ field: "placement", is: ["band"] }),
     imageList("images", "Photographs", { max: 60, required: true }),
     PLACEMENT_FIELD,
   ],
@@ -689,7 +686,11 @@ export const locations = defineSection({
   label: "Locations",
   description: "The showrooms and workshops, two across, from the location entries.",
   category: "Site",
-  fields: [text("title", "Heading", { when: { field: "placement", is: ["band"] } }), PLACEMENT_FIELD],
+  fields: [
+    text("title", "Heading", { when: { field: "placement", is: ["band"] } }),
+    ...introFields({ field: "placement", is: ["band"] }),
+    PLACEMENT_FIELD,
+  ],
   summaryKey: "title",
   source: () => SOURCES.locations,
 });
@@ -706,6 +707,7 @@ export const contactDetails = defineSection({
   category: "Site",
   fields: [
     text("title", "Heading", { when: { field: "placement", is: ["band"] } }),
+    ...introFields({ field: "placement", is: ["band"] }),
     toggle("showDetails", "Show contact details beside the form", { default: true }),
     textarea("types", "Inquiry types", {
       max: 1000,
@@ -725,6 +727,7 @@ export const contactForm = defineSection({
   category: "Site",
   fields: [
     text("title", "Heading"),
+    ...introFields(),
     textarea("types", "Inquiry types", {
       max: 1000,
       help: "One per line — what the “Type of inquiry” menu offers. Leave empty for General only.",
@@ -754,9 +757,21 @@ export const instagram = defineSection({
   fields: [
     carouselMaxField(10, 12),
     ...carouselViewFields(),
+    select(
+      "ratio",
+      "Photo shape",
+      [
+        { value: "1:1", label: "Square (1:1)" },
+        { value: "4:5", label: "Portrait (4:5)" },
+        { value: "2:3", label: "Tall (2:3)" },
+        { value: "3:2", label: "Landscape (3:2)" },
+      ],
+      { group: "layout" },
+    ),
     imageList("fallback", "Fallback images", {
       max: 10,
       captions: false,
+      crop: false,
       group: "advanced",
       help: "Shown only when the live Instagram feed cannot be reached.",
     }),

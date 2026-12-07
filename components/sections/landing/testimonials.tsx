@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, type ButtonVariant } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
 import type { CarouselView } from "@/lib/page-builder/carousel-view";
 import { cdnImage } from "@/lib/shopify/transforms";
@@ -61,7 +61,7 @@ export function Testimonials({
   /** The builder's carousel settings, for the carousel layout; absent: as designed. */
   view?: CarouselView;
   /** A "show more" button under the quotes. */
-  more?: { href: string; label: string } | null;
+  more?: { href: string; label: string; variant?: ButtonVariant } | null;
   marks: boolean;
 }) {
   const shown = quotes.filter((item) => item.quote.trim());
@@ -93,7 +93,7 @@ export function Testimonials({
       )}
       {more ? (
         <div className={cn("mt-10 flex", layout === "single" || headingAlign === "center" ? "justify-center" : "justify-start")}>
-          <ButtonLink href={more.href} variant="outline">
+          <ButtonLink href={more.href} variant={more.variant ?? "outline"}>
             {more.label}
           </ButtonLink>
         </div>

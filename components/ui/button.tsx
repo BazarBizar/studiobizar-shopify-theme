@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils/cn";
  * `text` link its colours only.
  */
 
-export type ButtonVariant = "solid" | "outline" | "text";
+export type ButtonVariant = "solid" | "outline" | "filled" | "text";
 
 // 214 × 28 on the 393px frames (MOB PDFs: rect 21→235, 864→892), 249 × 31 on the desktop ones (Figma API, not the PDFs).
 const base =
@@ -38,6 +38,13 @@ const VARIANTS: Record<ButtonVariant, string> = {
     base,
     " gap-2 border border-foreground px-6",
     "hover:bg-foreground hover:text-background",
+    "disabled:cursor-not-allowed disabled:opacity-40",
+  ),
+  // The same frame with the text colour poured in — the page builder's "Filled".
+  filled: cn(
+    base,
+    " gap-2 border border-foreground bg-foreground px-6 text-background",
+    "hover:bg-transparent hover:text-foreground",
     "disabled:cursor-not-allowed disabled:opacity-40",
   ),
   text: cn(

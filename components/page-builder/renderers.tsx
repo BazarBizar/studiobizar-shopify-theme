@@ -11,6 +11,7 @@ import { ProductCardGrid } from "@/components/product/product-card-grid";
 import { ProductRail } from "@/components/product/product-rail";
 import { CaptionedRow } from "@/components/sections/captioned-row";
 import { CollectionCarousel } from "@/components/sections/collection-carousel";
+import { RowHeading } from "@/components/sections/row-heading";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { FaqGroups } from "@/components/sections/faq-groups";
 import { FullBleedImage } from "@/components/sections/full-bleed-image";
@@ -102,6 +103,10 @@ const collectionHref = (handle: string) => shopifyUrlToRoute(`/collections/${han
 /** Off-site links open in a new tab with the right `rel`; everything else is a client navigation. */
 const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
+/** "Selected Project" and "Selected Projects" are the same heading, as far as a reader goes. */
+const sameHeading = (a: string | undefined, b: string) =>
+  (a ?? "").trim().toLowerCase().replace(/s$/, "") === b.trim().toLowerCase().replace(/s$/, "");
+
 /** "Inquiry types", one per line, as the contact form's menu takes them. */
 const inquiryTypesOf = (text: string) =>
   text
@@ -111,10 +116,20 @@ const inquiryTypesOf = (text: string) =>
     .slice(0, 20);
 
 /** A section's own heading, where its component has none — the same h2 ProductRail uses. */
-function Titled({ title, children }: { title: string; children: React.ReactNode }) {
+function Titled({
+  title,
+  intro,
+  align,
+  children,
+}: {
+  title: string;
+  intro?: string;
+  align?: "left" | "center";
+  children: React.ReactNode;
+}) {
   return (
     <Container className="pb-section">
-      {title && <h2 className="text-h2 mb-8">{title}</h2>}
+      <RowHeading title={title} intro={intro} align={align} />
       {children}
     </Container>
   );
@@ -240,7 +255,7 @@ export const RENDERERS = {
         return { key: item.id, title: settings.title, html: richTextToHtml(settings.body) };
       });
     },
-    render: (s, items) => <ItemList title={s.title || undefined} items={items.filter((item) => item.title.trim())} />,
+    render: (s, items) => <ItemList title={s.title || undefined} intro={s.intro} align={s.headingAlign} items={items.filter((item) => item.title.trim())} />,
   }),
 
   faq: renderer<"faq", FaqGroup[]>({
@@ -275,7 +290,7 @@ export const RENDERERS = {
           <Empty className="mt-10">No questions published yet.</Empty>
         )
       ) : groups.length > 0 ? (
-        <Titled title={s.title}>
+        <Titled title={s.title} intro={s.intro} align={s.headingAlign}>
           <FaqGroups groups={groups} />
         </Titled>
       ) : null,
@@ -317,7 +332,7 @@ export const RENDERERS = {
           <GalleryGrid images={toCaptioned(id, s.images)} />
         </div>
       ) : s.images.length > 0 ? (
-        <Titled title={s.title}>
+        <Titled title={s.title} intro={s.intro} align={s.headingAlign}>
           <GalleryGrid images={toCaptioned(id, s.images)} />
         </Titled>
       ) : null,
@@ -333,6 +348,8 @@ export const RENDERERS = {
     render: (s, products) => (
       <ProductRail
         title={s.title}
+        intro={s.intro}
+        align={s.headingAlign}
         products={products}
         viewAllHref={
           // A collection's own page by default; chosen products have none, so only a link given.
@@ -341,7 +358,7 @@ export const RENDERERS = {
             : undefined
         }
         viewAllLabel={s.moreLink?.label || undefined}
-        viewAllPlacement={s.viewAllPlacement}
+        viewAllVariant={s.moreStyle}
         view={carouselView(s, DESIGNED.row)}
       />
     ),
@@ -353,7 +370,7 @@ export const RENDERERS = {
     render: (s, products) =>
       products.length > 0 ? (
         <Container className="pb-section">
-          {s.title && <h2 className="text-h2 mb-8">{s.title}</h2>}
+          <RowHeading title={s.title} intro={s.intro} align={s.headingAlign} />
           <CollectionHighlightGrid products={products} />
         </Container>
       ) : null,
@@ -367,7 +384,7 @@ export const RENDERERS = {
     },
     render: (s, products) =>
       products.length > 0 ? (
-        <Titled title={s.title}>
+        <Titled title={s.title} intro={s.intro} align={s.headingAlign}>
           <ProductCardGrid products={products} />
           {s.source === "collection" && s.viewAll && s.collection && (
             <div className="mt-8">
@@ -390,7 +407,7 @@ export const RENDERERS = {
     },
     render: (s, collections) =>
       collections.length > 0 ? (
-        <Titled title={s.title}>
+        <Titled title={s.title} intro={s.intro} align={s.headingAlign}>
           <Look s={s}>
             <CollectionGrid collections={collections} />
           </Look>
@@ -413,7 +430,7 @@ export const RENDERERS = {
           <Empty className="mt-16">No designers published yet.</Empty>
         )
       ) : designers.length > 0 ? (
-        <Titled title={s.title}>
+        <Titled title={s.title} intro={s.intro} align={s.headingAlign}>
           <Look s={s}>
             <DesignerGrid designers={designers} showStudio={s.showStudio} />
           </Look>
@@ -434,7 +451,7 @@ export const RENDERERS = {
           <Empty className="mt-12">No locations published yet.</Empty>
         )
       ) : locations.length > 0 ? (
-        <Titled title={s.title}>
+        <Titled title={s.title} intro={s.intro} align={s.headingAlign}>
           <LocationList locations={locations} headingLevel={s.title ? "h3" : "h2"} />
         </Titled>
       ) : null,
@@ -452,9 +469,12 @@ export const RENDERERS = {
       <Look s={s}>
         <CollectionCarousel
           title={s.title}
+          intro={s.intro}
+          align={s.headingAlign}
           collections={collections.slice(0, s.maxItems)}
           viewAllHref={s.viewAll ? s.moreLink?.href || "/collections" : undefined}
           viewAllLabel={s.moreLink?.label || undefined}
+          viewAllVariant={s.moreStyle}
           view={carouselView(s, DESIGNED.row)}
         />
       </Look>
@@ -470,13 +490,17 @@ export const RENDERERS = {
     render: (s, projects) => (
       <ProjectCarousel
         title={s.title}
+        intro={s.intro}
+        align={s.headingAlign}
         projects={projects}
         view={carouselView(s, DESIGNED.projects)}
-        more={s.viewAll ? { href: s.moreLink?.href || "/projects", label: s.moreLink?.label || "view all" } : undefined}
+        more={s.viewAll ? { href: s.moreLink?.href || "/projects", label: s.moreLink?.label || "view all", variant: s.moreStyle } : undefined}
       />
     ),
   }),
 
+  // The intro under the cards must not repeat the section heading ("Selected Project"
+  // under "Selected Projects"), so a matching heading is left out.
   project_cards: renderer<"project_cards", ReturnType<typeof featuredProjects>>({
     load: async (s) => {
       const page = await getMetaobjects(METAOBJECT_TYPES.project, { first: 100 });
@@ -486,14 +510,17 @@ export const RENDERERS = {
     render: (s, projects) => {
       const introHtml = richTextToHtml(s.introBody);
       return (
-        <ProjectCards title={s.title} href={s.viewAll ? "/projects" : undefined} projects={projects} view={s.view}>
+        <ProjectCards title={s.title} href={s.viewAll ? "/projects" : undefined} projects={projects} view={s.view} moreVariant={s.introStyle}>
           {introHtml && (
-            <div className="mt-section-sm">
+            <div className={s.view === "l" ? "mt-section-sm" : undefined}>
               <IntroBody
-                title={s.introTitle}
+                title={sameHeading(s.introTitle, s.title) ? "" : (s.introTitle ?? "")}
                 html={introHtml}
-                href={s.introLink?.href || undefined}
-                label={s.introLink?.label || undefined}
+                variant={s.introStyle}
+                // Three across: the one button under the text IS the “view all” (the switch
+                // turns it off); one per row keeps its own button beside the row's.
+                href={s.view === "m" ? (s.viewAll ? s.introLink?.href || "/projects" : undefined) : s.introLink?.href || undefined}
+                label={s.view === "m" ? s.introLink?.label || "view all" : s.introLink?.label || undefined}
               />
             </div>
           )}
@@ -509,6 +536,7 @@ export const RENDERERS = {
         posts={posts}
         fallback={toCaptioned(id, s.fallback)}
         max={s.maxItems}
+        ratio={s.ratio}
         view={carouselView(s, DESIGNED.instagram)}
       />
     ),
@@ -529,7 +557,7 @@ export const RENDERERS = {
           <ContactForm inquiryTypes={types.length ? types : ["General"]} />
         </div>
       );
-      return inline ? details : <Titled title={s.title}>{details}</Titled>;
+      return inline ? details : <Titled title={s.title} intro={s.intro} align={s.headingAlign}>{details}</Titled>;
     },
   }),
 
@@ -537,7 +565,7 @@ export const RENDERERS = {
     render: (s) => {
       const types = inquiryTypesOf(s.types);
       return (
-        <Titled title={s.title}>
+        <Titled title={s.title} intro={s.intro} align={s.headingAlign}>
           <div className="max-w-[44rem]">
             <ContactForm inquiryTypes={types.length ? types : ["General"]} />
           </div>
