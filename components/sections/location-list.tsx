@@ -80,7 +80,7 @@ export function LocationList({
                   href={location.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-button sb-underline mt-4 inline-block uppercase"
+                  data-sb-button="text" className="text-button sb-underline mt-4 inline-block uppercase"
                 >
                   View on map
                 </a>

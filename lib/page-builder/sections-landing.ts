@@ -1,4 +1,6 @@
 import { carouselViewFields, showMoreLinkField, showMoreToggle } from "./carousel";
+import { introFields } from "./text-fields";
+import { buttonStyleField } from "./button-fields";
 import { defineSection, OWN_GROUND } from "./define-section";
 import {
   block,
@@ -38,12 +40,6 @@ import { SECTION_ICONS } from "./icons";
 /* -------------------------------------------------------------------------- *
  * Shared choices
  * -------------------------------------------------------------------------- */
-
-const BUTTON_STYLES = [
-  { value: "solid", label: "Filled" },
-  { value: "outline", label: "Outlined" },
-  { value: "text", label: "Underlined text" },
-] as const;
 
 const HEADING_SIZES = [
   { value: "h2", label: "Standard" },
@@ -116,9 +112,9 @@ const intro = (opts: { titleRequired?: boolean } = {}) =>
 const buttons = () =>
   [
     link("primary", "First button"),
-    select("primaryStyle", "First button style", BUTTON_STYLES, { default: "solid" }),
+    buttonStyleField("primaryStyle", "First button style"),
     link("secondary", "Second button"),
-    select("secondaryStyle", "Second button style", BUTTON_STYLES, { default: "outline" }),
+    buttonStyleField("secondaryStyle", "Second button style"),
   ] as const;
 
 /* -------------------------------------------------------------------------- *
@@ -196,9 +192,9 @@ export const slideshow = defineSection({
             text("title", "Heading", { max: 160 }),
             textarea("body", "Text", { max: 400 }),
             link("link", "Button"),
-            select("buttonStyle", "Button style", BUTTON_STYLES),
+            buttonStyleField("buttonStyle"),
             link("link2", "Second button", { nextOnly: true }),
-            select("buttonStyle2", "Second button style", BUTTON_STYLES, { default: "outline", nextOnly: true }),
+            buttonStyleField("buttonStyle2", "Second button style", { nextOnly: true }),
             select("position", "Text position", POSITIONS, { default: "bottom-left", display: "position", group: "style" }),
             select("positionMobile", "Text position on phones", MOBILE_POSITIONS, { default: "same", group: "style", nextOnly: true }),
             select("textWidth", "Text width", TEXT_WIDTHS, { default: "wide", group: "style", nextOnly: true }),
@@ -320,12 +316,7 @@ export const ctaBanner = defineSection({
  * Text & media
  * -------------------------------------------------------------------------- */
 
-const sectionHeading = () =>
-  [
-    text("title", "Heading", { max: 160 }),
-    textarea("intro", "Intro", { max: 600 }),
-    select("headingAlign", "Heading alignment", TEXT_ALIGN_2, { group: "layout" }),
-  ] as const;
+const sectionHeading = () => [text("title", "Heading", { max: 160 }), ...introFields()] as const;
 
 export const multicolumn = defineSection({
   type: "multicolumn",
@@ -357,6 +348,7 @@ export const multicolumn = defineSection({
       ],
     }),
     link("button", "Button under the columns"),
+    buttonStyleField("buttonStyle", "Button style"),
     select(
       "media",
       "Columns without an image",
@@ -759,7 +751,7 @@ export const testimonials = defineSection({
     ...carouselViewFields({ field: "layout", is: ["carousel"] }),
     toggle("marks", "Show quotation marks", { default: true, group: "layout" }),
     showMoreToggle(),
-    showMoreLinkField("Where it goes — a page of reviews, say. Without a link it is not shown.", { field: "showMore", is: [true] }),
+    ...showMoreLinkField("Where it goes — a page of reviews, say. Without a link it is not shown.", { field: "showMore", is: [true] }),
   ],
   summaryKey: "title",
 });
@@ -829,7 +821,7 @@ export const featuredProduct = defineSection({
     text("title", "Heading", { max: 160, help: "Leave empty to use the product's name." }),
     richText("body", "Text", { help: "Leave empty to use the product's description." }),
     text("buttonLabel", "Button text", { max: 40, default: "discover" }),
-    select("buttonStyle", "Button style", BUTTON_STYLES),
+    buttonStyleField("buttonStyle"),
     select(
       "imageSide",
       "Images",

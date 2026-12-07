@@ -27,6 +27,12 @@
 import {
   ALIGNMENT_LABEL,
   ALIGNMENTS,
+  ANIMATIONS,
+  ANIMATION_GROUP_OF,
+  DEFAULT_ANIMATION,
+  MAX_ANIMATION_MS,
+  MIN_ANIMATION_MS,
+  normalizeEffect,
   FONT_WEIGHTS,
   FONTS,
   fontStack,
@@ -48,17 +54,18 @@ import { SECTIONS, type SectionType } from "../../lib/page-builder/registry";
 
 type Json = Record<string, unknown>;
 
-export type ThemeDesignPart = "typography" | "align" | "buttons" | "sides" | "images" | "effects" | "width" | "height";
+export type ThemeDesignPart = "typography" | "align" | "buttons" | "sides" | "images" | "effects" | "animation" | "width" | "height";
 
 /** How a setting's value reaches the element — always what `designStyle` would write. */
 type Emit =
   /** `--name` (and `--name-m`), listed per device in `attr`. */
-  | { as: "value"; name: string; attr: string; format: "px" | "raw" | "font"; skipZero?: boolean }
+  | { as: "value"; name: string; attr: string; format: "px" | "raw" | "font" | "ms"; skipZero?: boolean }
   | { as: "ratio" }
   /** Read by another control's emit (the custom shape's width and height, by `ratio`). */
   | { as: "none" }
   | { as: "flag"; attr: string }
   | { as: "shadow" }
+  | { as: "anim" }
   | { as: "valign" };
 
 type Control = {
@@ -69,7 +76,9 @@ type Control = {
   header: string;
   label: string;
   input: "number" | "select" | "color" | "checkbox";
-  options?: { value: string; label: string }[];
+  options?: { value: string; label: string; group?: string }[];
+  /** A select's starting value, when it is not its first option. */
+  default?: string;
   min?: number;
   max?: number;
   /** A phone value beside the desktop one. */
@@ -328,6 +337,53 @@ const effects: Control = {
   emit: { as: "shadow" },
 };
 
+/** How a section arrives as it scrolls into view — `data-sb-anim`, drawn by styles/sb-design.css. */
+const animation: Control[] = [
+  {
+    id: "anim",
+    part: "animation",
+    header: "Animation",
+    label: "When it comes into view",
+    input: "select",
+    // Grouped, as in the page builder (Shopify's select takes a `group` per option).
+    options: [
+      { value: "none", label: ANIMATIONS.none },
+      ...Object.entries(ANIMATIONS)
+        .filter(([value]) => value !== "none")
+        .map(([value, label]) => ({ value, label, group: ANIMATION_GROUP_OF[value as keyof typeof ANIMATION_GROUP_OF] })),
+    ],
+    // The page builder's default for a section that chooses nothing (DEFAULT_ANIMATION).
+    default: DEFAULT_ANIMATION,
+    path: ["animation", "effect"],
+    emit: { as: "anim" },
+    info: "Plays once, the first time the section is on screen. Visitors who prefer less motion see none.",
+  },
+  {
+    id: "anim_duration",
+    part: "animation",
+    header: "Animation",
+    label: "How long it takes (ms)",
+    input: "number",
+    min: MIN_ANIMATION_MS,
+    max: MAX_ANIMATION_MS,
+    path: ["animation", "duration"],
+    emit: { as: "value", name: "--sb-anim-dur", attr: "data-sb-animdur", format: "ms", skipZero: true },
+    info: "Empty is 700.",
+  },
+  {
+    id: "anim_delay",
+    part: "animation",
+    header: "Animation",
+    label: "Wait before it starts (ms)",
+    input: "number",
+    min: 0,
+    max: MAX_ANIMATION_MS,
+    path: ["animation", "delay"],
+    emit: { as: "value", name: "--sb-anim-delay", attr: "data-sb-animdelay", format: "ms", skipZero: true },
+    info: "Give neighbouring sections different waits and they arrive one after another.",
+  },
+];
+
 const width: Control = {
   id: "max_width",
   part: "width",
@@ -392,7 +448,7 @@ const sides: Control[] = [
   side("margin_right", "marginRight", "Space outside, right (px)", "marr"),
 ];
 
-export const CONTROLS: readonly Control[] = [...typography, align, ...buttons, ...sides, ...images, effects, width, ...height];
+export const CONTROLS: readonly Control[] = [...typography, align, ...buttons, ...sides, ...images, effects, ...animation, width, ...height];
 
 export const SECTION_PREFIX = "d_";
 export const SITE_PREFIX = "site_";
@@ -439,6 +495,7 @@ export function themeDesignParts(type: SectionType): ThemeDesignPart[] {
   // With the Style tab's Custom spacing, whose top and bottom these sides join.
   if (fields.some((field) => field.key === "customSpacing")) parts.push("sides");
   parts.push("effects");
+  parts.push("animation");
   if (!NO_CONTENT_COLUMN.includes(type)) parts.push("width");
   parts.push("height");
   return parts;
@@ -458,7 +515,7 @@ const settingOf = (control: Control, prefix: string, phone: boolean): Json => {
     case "number":
       return { type: "number", id, label, placeholder: phone ? "Same as desktop" : "Default", ...info };
     case "select":
-      return { type: "select", id, label, options: control.options, default: control.options![0]!.value, ...info };
+      return { type: "select", id, label, options: control.options, default: control.default ?? control.options![0]!.value, ...info };
     case "color":
       return { type: "color", id, label, ...info };
     case "checkbox":
@@ -516,7 +573,7 @@ export function themeSettingsFor(value: DesignValue, prefix = SECTION_PREFIX): J
       if (responsive.d !== undefined) out[id] = responsive.d;
       if (responsive.m !== undefined) out[`${id}_m`] = responsive.m;
     } else {
-      out[id] = control.input === "select" ? String(raw) : raw;
+      out[id] = control.id === "anim" ? normalizeEffect(String(raw)) : control.input === "select" ? String(raw) : raw;
     }
   }
   return out;
@@ -549,6 +606,9 @@ function emitLines(control: Control): string[] {
         if (emit.format === "px") {
           lines.push(`  assign v = v | at_least: ${control.min} | at_most: ${control.max} | round`);
           lines.push(`  assign css = css | append: '${name}:' | append: v | append: 'px;'`);
+        } else if (emit.format === "ms") {
+          lines.push(`  assign v = v | at_least: ${control.min} | at_most: ${control.max} | round`);
+          lines.push(`  assign css = css | append: '${name}:' | append: v | append: 'ms;'`);
         } else if (emit.format === "font") {
           // The family and its fallback come from a snippet of their own (keeps this one simple).
           lines.push(
@@ -607,6 +667,16 @@ function emitLines(control: Control): string[] {
         lines.push(`  when '${value}'`, `    assign css = css | append: 'box-shadow:${shadow.css};'`);
       }
       lines.push("endcase");
+      break;
+    case "anim":
+      lines.push(
+        ...read(""),
+        "if v != blank and v != 'none'",
+        // A select's value, but escaped anyway: it lands inside an attribute.
+        "  assign v = v | escape",
+        "  assign attrs = attrs | append: ' data-sb-anim=\"' | append: v | append: '\"'",
+        "endif",
+      );
       break;
     case "valign":
       lines.push(

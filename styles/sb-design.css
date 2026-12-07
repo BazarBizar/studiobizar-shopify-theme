@@ -245,3 +245,145 @@
     padding-bottom: var(--sb-pad-bottom-m, var(--sb-pad-bottom-t, var(--sb-pad-bottom)));
   }
 }
+
+/* =============================================================================
+   ANIMATION — how a section arrives (`design.animation`), Elementor's entrance
+   animations by the same names. `data-sb-anim` names the effect; `--sb-anim-dur` /
+   `--sb-anim-delay` are set only when chosen. The element starts hidden; `data-sb-in` —
+   added once it is on screen, by components/page-builder/reveal.tsx (Next) or
+   theme/assets/sb-sections.js (theme) — plays the keyframes once. Needs scripting, so
+   with JavaScript off everything is simply visible; none of it runs under "reduce motion".
+
+   Each effect only sets custom properties (`--a-*`) and picks a keyframe set
+   (`--sb-anim-kf`); the keyframes below read them. `backwards` fill: the first frame holds
+   during the wait, and afterwards the element is as if nothing had happened (so its own
+   transparency and transforms are untouched).
+     --a-x / --a-y   where it starts, from its final place
+     --a-s           the size it starts at          --a-r      the turn it starts with
+     --a-sk          the slant (light speed)        --a-ang    the flip's turn
+     --a-dx / --a-dy the direction a bounce comes from (-1, 0 or 1)
+     --a-o           opacity at the start (1 for a slide, which does not fade)
+   ============================================================================= */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* `!important`: a section's own transparency (inline) must not keep it showing before its turn. */
+  /* The editor's preview never hides a section: it redraws constantly and sits in a frame
+     that does not scroll the way a visitor does (`data-sb-preview` is set by PreviewBridge). */
+  :root:not([data-sb-preview]) [data-sb-anim]:not([data-sb-in]) { opacity: 0 !important; }
+  [data-sb-anim][data-sb-in] {
+    transform-origin: var(--a-origin, 50% 50%);
+    animation: var(--sb-anim-kf, sb-in) var(--sb-anim-dur, 700ms) var(--sb-anim-ease, cubic-bezier(0.22, 1, 0.36, 1))
+      var(--sb-anim-delay, 0ms) backwards;
+  }
+  /* A band arriving from a side must not widen the page while it is off to one side. */
+  main:has([data-sb-anim]) { overflow-x: clip; }
+
+  /* Fade */
+  [data-sb-anim="fade-in-down"] { --a-y: -40px; }
+  [data-sb-anim="fade-in-up"] { --a-y: 40px; }
+  [data-sb-anim="fade-in-left"] { --a-x: -60px; }
+  [data-sb-anim="fade-in-right"] { --a-x: 60px; }
+
+  /* Zoom */
+  [data-sb-anim^="zoom-in"] { --a-s: 0.6; }
+  [data-sb-anim="zoom-in-down"] { --a-y: -60px; }
+  [data-sb-anim="zoom-in-up"] { --a-y: 60px; }
+  [data-sb-anim="zoom-in-left"] { --a-x: -60px; }
+  [data-sb-anim="zoom-in-right"] { --a-x: 60px; }
+
+  /* Slide: from beside or below its own place, without fading — the width of the section up to a limit. */
+  [data-sb-anim^="slide-in"] { --a-o: 1; }
+  [data-sb-anim="slide-in-down"] { --a-y: max(-100%, -160px); }
+  [data-sb-anim="slide-in-up"] { --a-y: min(100%, 160px); }
+  [data-sb-anim="slide-in-left"] { --a-x: max(-100%, -320px); }
+  [data-sb-anim="slide-in-right"] { --a-x: min(100%, 320px); }
+
+  /* Bounce */
+  [data-sb-anim^="bounce-in"] { --sb-anim-kf: sb-bounce-move; --a-d: 120px; --sb-anim-ease: linear; }
+  [data-sb-anim="bounce-in"] { --sb-anim-kf: sb-bounce-scale; }
+  [data-sb-anim="bounce-in-down"] { --a-dy: -1; }
+  [data-sb-anim="bounce-in-up"] { --a-dy: 1; }
+  [data-sb-anim="bounce-in-left"] { --a-dx: -1; }
+  [data-sb-anim="bounce-in-right"] { --a-dx: 1; }
+
+  /* Rotate: turning about a corner, or the middle */
+  [data-sb-anim="rotate-in"] { --a-r: -25deg; --a-s: 0.85; }
+  [data-sb-anim="rotate-in-down-left"] { --a-r: -20deg; --a-origin: left bottom; }
+  [data-sb-anim="rotate-in-down-right"] { --a-r: 20deg; --a-origin: right bottom; }
+  [data-sb-anim="rotate-in-up-left"] { --a-r: 20deg; --a-origin: left bottom; }
+  [data-sb-anim="rotate-in-up-right"] { --a-r: -20deg; --a-origin: right bottom; }
+
+  /* More */
+  [data-sb-anim^="light-speed-in"] { --sb-anim-kf: sb-light-speed; --sb-anim-dur: 800ms; --sb-anim-ease: ease-out; }
+  [data-sb-anim="light-speed-in-left"] { --a-x: max(-100%, -320px); --a-sk: 30deg; }
+  [data-sb-anim="light-speed-in-right"] { --a-x: min(100%, 320px); --a-sk: -30deg; }
+  [data-sb-anim="flip-in-x"] { --sb-anim-kf: sb-flip-x; --a-ang: 90deg; --sb-anim-ease: ease-in; }
+  [data-sb-anim="flip-in-y"] { --sb-anim-kf: sb-flip-y; --a-ang: 90deg; --sb-anim-ease: ease-in; }
+  [data-sb-anim="roll-in"] { --a-x: max(-100%, -240px); --a-r: -45deg; }
+
+  /* One set for fade, zoom, slide and rotate: from the properties above to nothing. */
+  @keyframes sb-in {
+    from {
+      opacity: var(--a-o, 0);
+      transform: translate3d(var(--a-x, 0px), var(--a-y, 0px), 0) rotate(var(--a-r, 0deg)) scale(var(--a-s, 1));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes sb-bounce-scale {
+    0% { opacity: 0; transform: scale(0.3); animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+    20% { transform: scale(1.1); animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+    40% { transform: scale(0.9); animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+    60% { opacity: 1; transform: scale(1.03); animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+    80% { transform: scale(0.97); animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  /* From the direction in `--a-dx` / `--a-dy`, overshooting and settling back. */
+  @keyframes sb-bounce-move {
+    0% {
+      opacity: 0;
+      transform: translate3d(calc(var(--a-dx, 0) * var(--a-d)), calc(var(--a-dy, 0) * var(--a-d)), 0);
+      animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    60% {
+      opacity: 1;
+      transform: translate3d(calc(var(--a-dx, 0) * -18px), calc(var(--a-dy, 0) * -18px), 0);
+      animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    75% {
+      transform: translate3d(calc(var(--a-dx, 0) * 9px), calc(var(--a-dy, 0) * 9px), 0);
+      animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    90% {
+      transform: translate3d(calc(var(--a-dx, 0) * -4px), calc(var(--a-dy, 0) * -4px), 0);
+      animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+    100% { opacity: 1; transform: none; }
+  }
+
+  @keyframes sb-light-speed {
+    0% { opacity: 0; transform: translate3d(var(--a-x), 0, 0) skewX(var(--a-sk)); }
+    60% { opacity: 1; transform: skewX(calc(var(--a-sk) * -0.667)); }
+    80% { transform: skewX(calc(var(--a-sk) * 0.167)); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  @keyframes sb-flip-x {
+    0% { opacity: 0; transform: perspective(600px) rotateX(var(--a-ang)); }
+    40% { transform: perspective(600px) rotateX(calc(var(--a-ang) * -0.222)); }
+    60% { opacity: 1; transform: perspective(600px) rotateX(calc(var(--a-ang) * 0.111)); }
+    80% { transform: perspective(600px) rotateX(calc(var(--a-ang) * -0.056)); }
+    100% { opacity: 1; transform: none; }
+  }
+
+  @keyframes sb-flip-y {
+    0% { opacity: 0; transform: perspective(600px) rotateY(var(--a-ang)); }
+    40% { transform: perspective(600px) rotateY(calc(var(--a-ang) * -0.222)); }
+    60% { opacity: 1; transform: perspective(600px) rotateY(calc(var(--a-ang) * 0.111)); }
+    80% { transform: perspective(600px) rotateY(calc(var(--a-ang) * -0.056)); }
+    100% { opacity: 1; transform: none; }
+  }
+}

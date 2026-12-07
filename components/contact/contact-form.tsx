@@ -92,7 +92,7 @@ export function ContactForm({ inquiryTypes }: { inquiryTypes: string[] }) {
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="text-button sb-underline mt-6"
+          data-sb-button="text" className="text-button sb-underline mt-6"
         >
           {texts["contact.another"]}
         </button>
@@ -151,7 +151,7 @@ export function ContactForm({ inquiryTypes }: { inquiryTypes: string[] }) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="text-button h-7 w-full sm:h-[1.9375rem] border border-foreground uppercase transition-colors hover:bg-foreground hover:text-background disabled:opacity-40"
+        data-sb-button="outline" className="text-button h-7 w-full sm:h-[1.9375rem] border border-foreground uppercase transition-colors hover:bg-foreground hover:text-background disabled:opacity-40"
       >
         {isSubmitting ? texts["contact.sending"] : texts["contact.send"]}
       </button>

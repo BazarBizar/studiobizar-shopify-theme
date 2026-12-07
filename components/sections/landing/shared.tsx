@@ -140,7 +140,12 @@ export function Eyebrow({ children, className }: { children?: string; className?
   return <p className={cn("text-tertiary mb-3 uppercase opacity-80", className)}>{children}</p>;
 }
 
-/** A section's own heading and intro, above its content. */
+/**
+ * A section's own heading and intro, above its content — the ONE header every section
+ * with a heading draws (rows, grids, landing bands), so they all look and space alike:
+ * Figma's 24px heading, 25px to the intro (569px wide), 25px to what follows.
+ * Theme twin: snippets/sb-section-header.liquid.
+ */
 export function SectionHeader({
   title,
   intro,
@@ -154,10 +159,10 @@ export function SectionHeader({
 }) {
   if (!title?.trim() && !intro?.trim()) return null;
   return (
-    <header className={cn("mb-10 sm:mb-14", align === "center" && "mx-auto max-w-[46rem] text-center", className)}>
+    <header className={cn("mb-[25px]", align === "center" && "mx-auto max-w-[46rem] text-center", className)}>
       {title?.trim() && <h2 className="text-h2">{title}</h2>}
       {intro?.trim() && (
-        <p className={cn("text-body text-muted mt-4 max-w-[46rem] whitespace-pre-line", align === "center" && "mx-auto")}>
+        <p className={cn("text-body mt-[25px] max-w-[35.5625rem] whitespace-pre-line", align === "center" && "mx-auto")}>
           {intro}
         </p>
       )}

@@ -20,7 +20,7 @@
   endif
 -%}
 
-<a href="{{ destination }}" class="text-button sb-underline inline-flex items-center gap-2 uppercase">
-  {%- render 'sb-icon', icon: 'arrow-left', class: 'size-4' -%}
+<a href="{{ destination }}" data-sb-button="text" class="text-button sb-underline inline-flex items-center gap-2 uppercase">
+  {%- render 'sb-icon', icon: 'arrow-left', class: 'size-[1.15em] shrink-0' -%}
   {{ text }}
 </a>

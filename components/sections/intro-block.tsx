@@ -37,13 +37,13 @@ export function IntroBody({ title, html, href, label, variant = "outline", plain
 
   return (
     <>
-      <h2 className="text-h2">{title}</h2>
+      {title && <h2 className="text-h2">{title}</h2>}
       {html &&
         (paragraph !== null ? (
-          <p className="text-body mt-[25px] max-w-[35.5625rem]" dangerouslySetInnerHTML={{ __html: paragraph }} />
+          <p className={`text-body max-w-[35.5625rem] ${title ? "mt-[25px]" : ""}`} dangerouslySetInnerHTML={{ __html: paragraph }} />
         ) : (
           <div
-            className={plain ? "text-body mt-[25px] max-w-[35.5625rem]" : "sb-prose mt-[25px] max-w-[35.5625rem]"}
+            className={`${plain ? "text-body" : "sb-prose"} max-w-[35.5625rem] ${title ? "mt-[25px]" : ""}`}
             dangerouslySetInnerHTML={{ __html: html }}
           />
         ))}

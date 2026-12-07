@@ -10,7 +10,7 @@
     exclude        — a product handle to leave out (the product being viewed)
     view_all       — url for the "view all" link; blank: no link
     view_all_label — its text, default "view all"
-    placement      — below | heading: the link under the row, or beside the heading
+    view_all_style — its look: outline | filled | text, default outline
     per_desktop, per_tablet, per_mobile — items across ("auto": as designed, 4 / 2.15 / 1.28)
     step           — how far one arrow moves: 1 | 2 | 3 | page
     look           — the card look attributes (sb-template-look), already captured
@@ -59,16 +59,7 @@
 
 {%- if count > 0 -%}
   <div class="sb-container pb-section"{% if look != blank %} {{ look }}{% endif %}>
-    {%- if placement == 'heading' -%}
-      <div class="mb-8 flex items-end justify-between gap-6">
-        <h2 class="text-h2">{{ heading }}</h2>
-        {%- if view_all != blank -%}
-          {%- render 'sb-button', label: label, href: view_all, class: 'shrink-0' -%}
-        {%- endif -%}
-      </div>
-    {%- else -%}
-      <h2 class="text-h2 mb-8">{{ heading }}</h2>
-    {%- endif -%}
+    <h2 class="text-h2 mb-8">{{ heading }}</h2>
 
     <div data-sb-carousel data-sb-carousel-step="{{ step | escape }}" role="region" aria-roledescription="carousel" aria-label="{{ heading | escape }}">
       <div class="sb-track gap-[var(--sb-grid-gap)]" data-sb-carousel-track data-cv style="{{ cv_style | escape }}">
@@ -84,9 +75,9 @@
       </div>
     </div>
 
-    {%- if placement != 'heading' and view_all != blank -%}
+    {%- if view_all != blank -%}
       <div class="mt-8">
-        {%- render 'sb-button', label: label, href: view_all, variant: 'outline' -%}
+        {%- render 'sb-button', label: label, href: view_all, variant: view_all_style | default: 'outline' -%}
       </div>
     {%- endif -%}
   </div>

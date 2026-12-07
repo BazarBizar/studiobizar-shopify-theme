@@ -30,9 +30,10 @@ export function GoBack({
           router.back();
         }
       }}
+      data-sb-button="text"
       className="text-secondary inline-flex items-center gap-3 transition-opacity hover:opacity-70"
     >
-      <ArrowLeft className="size-4" strokeWidth={1.5} aria-hidden />
+      <ArrowLeft className="size-[1.15em] shrink-0" strokeWidth={1.5} aria-hidden />
       {label}
     </Link>
   );

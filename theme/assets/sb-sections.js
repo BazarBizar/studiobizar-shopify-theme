@@ -171,6 +171,40 @@
     });
   }
 
+  /* ------------------------------------------------------------------- reveal */
+
+  /*
+   * A section or block with an animation ([data-sb-anim]) starts hidden and displaced
+   * (styles/sb-design.css); this adds `data-sb-in` the first time it is on screen — at
+   * load if it is already in view, while scrolling otherwise. Plays once. The theme twin
+   * of components/page-builder/reveal.tsx.
+   */
+  var revealObserver = null;
+
+  function reveal(scope) {
+    var found = (scope || document).querySelectorAll("[data-sb-anim]:not([data-sb-in])");
+    if (!found.length) return;
+    if (!("IntersectionObserver" in window)) {
+      for (var n = 0; n < found.length; n++) found[n].setAttribute("data-sb-in", "");
+      return;
+    }
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        function (entries) {
+          for (var e = 0; e < entries.length; e++) {
+            if (!entries[e].isIntersecting) continue;
+            entries[e].target.setAttribute("data-sb-in", "");
+            revealObserver.unobserve(entries[e].target);
+          }
+        },
+        // Threshold 0 with a margin: a section taller than the screen still starts as soon
+        // as its top edge is a little way in.
+        { threshold: 0, rootMargin: "0px 0px -8% 0px" }
+      );
+    }
+    for (var i = 0; i < found.length; i++) revealObserver.observe(found[i]);
+  }
+
   /* --------------------------------------------------------------------- bind */
 
   function bind(scope) {
@@ -190,7 +224,11 @@
   }
 
   bind();
+  reveal();
   document.addEventListener("shopify:section:load", function (event) {
     bind(event.target);
+    // In the theme editor a redrawn section is shown at once, not animated again.
+    var redrawn = event.target.querySelectorAll("[data-sb-anim]");
+    for (var r = 0; r < redrawn.length; r++) redrawn[r].setAttribute("data-sb-in", "");
   });
 })();

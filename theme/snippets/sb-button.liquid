@@ -16,7 +16,7 @@
   Accepts:
     label    — the text (required)
     href     — renders an <a>; omit for a <button>
-    variant  — solid | outline | text, default solid
+    variant  — outline | filled | text (solid: the older name of filled), default solid
     class    — extra utilities
     type     — button type when there is no href, default button
     external — opens in a new tab with the right rel
@@ -30,6 +30,8 @@
   assign base = 'h-[1.625rem] min-w-[13.25rem] sm:h-[2rem] sm:min-w-[16rem] text-button uppercase inline-flex items-center font-medium justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-40'
 
   case variant
+    when 'filled', 'solid'
+      assign variant_class = 'gap-2 px-6 bg-primary text-primary-foreground hover:opacity-85'
     when 'outline'
       assign variant_class = 'gap-2 border border-foreground px-8 hover:bg-foreground hover:text-background'
     when 'text'

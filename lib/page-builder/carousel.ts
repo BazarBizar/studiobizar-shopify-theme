@@ -1,4 +1,5 @@
 import { link, number, select, toggle } from "./fields";
+import { buttonStyleField } from "./button-fields";
 
 /**
  * CAROUSEL SETTINGS — the same few, on every section that scrolls a row of items:
@@ -48,7 +49,10 @@ export const carouselMaxField = (fallback: number, max = 24, when?: { field: str
  * section's existing on/off ("Show 'view all'"); without one it brings its own switch.
  */
 export const showMoreLinkField = (help: string, when?: { field: string; is: readonly (string | boolean)[] }) =>
-  link("moreLink", "Show more button", { group: "layout", help, ...(when ? { when } : {}) });
+  [
+    link("moreLink", "Show more button", { group: "layout", help, ...(when ? { when } : {}) }),
+    buttonStyleField("moreStyle", "Show more button style", { group: "layout", ...(when ? { when } : {}) }),
+  ] as const;
 export const showMoreToggle = () => toggle("showMore", "Show a “show more” button", { group: "layout" });
 
 export * from "./carousel-view";

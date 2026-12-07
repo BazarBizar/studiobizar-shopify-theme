@@ -629,7 +629,7 @@ async function main() {
       await page.waitForTimeout(1500);
       const look = await page
         .frameLocator("iframe[title^='Preview']")
-        .locator('[data-section-type="cta_banner"] [data-sb-button="solid"]')
+        .locator('[data-section-type="cta_banner"] [data-sb-button="outline"]')
         .first()
         .evaluate((button) => [getComputedStyle(button).backgroundColor, getComputedStyle(button).borderTopLeftRadius, getComputedStyle(button).color])
         .catch(() => null);

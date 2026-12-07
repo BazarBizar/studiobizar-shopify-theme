@@ -1,5 +1,6 @@
 import { CollectionCard } from "@/components/collection/collection-card";
-import { ButtonLink } from "@/components/ui/button";
+import { RowHeading } from "@/components/sections/row-heading";
+import { ButtonLink, type ButtonVariant } from "@/components/ui/button";
 import { Carousel } from "@/components/ui/carousel";
 import { Container } from "@/components/ui/container";
 import type { CarouselView } from "@/lib/page-builder/carousel-view";
@@ -12,15 +13,21 @@ import type { CollectionCard as CollectionCardType } from "@/lib/shopify/types";
  */
 export function CollectionCarousel({
   title,
+  intro,
+  align,
   collections,
   viewAllHref,
   viewAllLabel = "view all",
+  viewAllVariant = "outline",
   view,
 }: {
   title: string;
+  intro?: string;
+  align?: "left" | "center";
   collections: CollectionCardType[];
   viewAllHref?: string;
   viewAllLabel?: string;
+  viewAllVariant?: ButtonVariant;
   /** The builder's carousel settings; absent: the row as designed. */
   view?: CarouselView;
 }) {
@@ -30,7 +37,7 @@ export function CollectionCarousel({
     <>
       <section data-surface="light" className="sb-band bg-background py-16 text-foreground">
         <Container>
-          <h2 className="text-h2 mb-8">{title}</h2>
+          <RowHeading title={title} intro={intro} align={align} />
           <Carousel ariaLabel={title} perView={view?.perView} step={view?.step}>
             {collections.map((collection) => (
               <CollectionCard key={collection.id} collection={collection} />
@@ -41,7 +48,7 @@ export function CollectionCarousel({
 
       {viewAllHref && (
         <Container className="flex justify-center pt-10 pb-14">
-          <ButtonLink href={viewAllHref}>{viewAllLabel}</ButtonLink>
+          <ButtonLink href={viewAllHref} variant={viewAllVariant}>{viewAllLabel}</ButtonLink>
         </Container>
       )}
     </>

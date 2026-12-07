@@ -132,7 +132,7 @@ const ourServices = (input: MigrationInput): SectionInstance[] => {
         "Looking for ready-to-order collections? Our Bazar Bizar Partner Program provides direct access to real-time stock, pricing and an efficient order platform for professionals. Combined with our Design Program, it offers maximum flexibility.",
       ),
       link: { label: "read more", href: "/contact" },
-      buttonStyle: "solid",
+      buttonStyle: "outline",
       textStyle: "plain",
       spaceAbove: "none",
     }),
@@ -214,7 +214,7 @@ const homePage = (input: MigrationInput): SectionInstance[] => {
   const rail = (title: string, collection: ResourceRef | null) =>
     section(
       "product_rail",
-      { title, source: "collection", collection, limit: 12, viewAll: true, viewAllPlacement: "below" },
+      { title, source: "collection", collection, limit: 12, viewAll: true },
       collection !== null,
     );
 
@@ -233,9 +233,9 @@ const homePage = (input: MigrationInput): SectionInstance[] => {
       limit: 3,
       view: "m",
       viewAll: true,
-      introTitle: "Selected Project",
+      introTitle: "",
       introBody: m.projects_intro ?? "",
-      introLink: { label: "view all projects", href: "/projects" },
+      introLink: { label: "view all", href: "/projects" },
     }),
     section("collection_carousel", { title: "Signature Collections", source: "signature", viewAll: true }),
     rail("New In", newIn),

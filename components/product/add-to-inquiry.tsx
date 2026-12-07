@@ -85,7 +85,7 @@ export function AddToInquiry({ item, moq = 1 }: { item: Omit<InquiryItem, "qty">
         <button
           type="button"
           onClick={onAdd}
-          className="text-button h-[2.875rem] min-w-[16rem] flex-1 border border-foreground px-8 uppercase transition-colors hover:bg-foreground hover:text-background"
+          data-sb-button="outline" className="text-button h-[2.875rem] min-w-[16rem] flex-1 border border-foreground px-8 uppercase transition-colors hover:bg-foreground hover:text-background"
         >
           {texts["product.enquire"]}
         </button>

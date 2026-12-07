@@ -155,6 +155,7 @@ export const LANDING_RENDERERS = {
           link: linkOf(column.settings.link),
         }))}
         button={linkOf(s.button)}
+        buttonStyle={s.buttonStyle}
         media={s.media}
         ratio="adapt"
         columnsDesktop={s.columnsDesktop}
@@ -305,7 +306,7 @@ export const LANDING_RENDERERS = {
         columns={s.columns}
         marks={s.marks}
         view={carouselView(s, s.columns === "2" ? DESIGNED.testimonials2 : DESIGNED.testimonials3)}
-        more={s.showMore && s.moreLink?.href ? { href: s.moreLink.href, label: s.moreLink.label || "read more" } : null}
+        more={s.showMore && s.moreLink?.href ? { href: s.moreLink.href, label: s.moreLink.label || "read more", variant: s.moreStyle } : null}
       />
     ),
   }),

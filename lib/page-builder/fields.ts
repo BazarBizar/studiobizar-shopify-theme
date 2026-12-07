@@ -89,7 +89,7 @@ export type LeafFieldDef<K extends string = string> =
   | (Base<K> & { kind: "textarea"; max: number; default: string })
   | (Base<K> & { kind: "richText" })
   | (Base<K> & { kind: "image" })
-  | (Base<K> & { kind: "imageList"; max: number; captions: boolean })
+  | (Base<K> & { kind: "imageList"; max: number; captions: boolean; crop: boolean })
   | (Base<K> & { kind: "link" })
   | (Base<K> & { kind: "url"; default: string })
   | (Base<K> & { kind: "video"; files?: boolean })
@@ -121,6 +121,7 @@ export type DesignPart =
   | "effects"
   | "images"
   | "layout"
+  | "animation"
   | "visibility";
 export const ALL_DESIGN_PARTS: readonly DesignPart[] = [
   "typography",
@@ -130,6 +131,7 @@ export const ALL_DESIGN_PARTS: readonly DesignPart[] = [
   "effects",
   "images",
   "layout",
+  "animation",
   "visibility",
 ];
 
@@ -258,8 +260,15 @@ export const image = <K extends string>(key: K, label: string, opts: Opts = {}) 
 export const imageList = <K extends string>(
   key: K,
   label: string,
-  opts: Opts & { max: number; captions?: boolean },
-) => ({ ...opts, key, label, kind: "imageList" as const, captions: opts.captions ?? true });
+  opts: Opts & { max: number; captions?: boolean; crop?: boolean },
+) => ({
+  ...opts,
+  key,
+  label,
+  kind: "imageList" as const,
+  captions: opts.captions ?? true,
+  crop: opts.crop ?? true,
+});
 
 export const link = <K extends string>(key: K, label: string, opts: Opts = {}) => ({
   ...opts,
@@ -599,8 +608,19 @@ export function lenientFieldSchema(field: FieldDef): z.ZodType {
   return fieldSchema(field).catch(fieldDefault(field));
 }
 
-/** The strict schema for one field — what a WRITE must satisfy. */
+/**
+ * The strict schema for one field — what a WRITE must satisfy. A plain setting that is
+ * absent counts as its default: an editor tab opened before a deploy added a setting
+ * would otherwise be refused ("Invalid option") on every save until it is reloaded.
+ */
 export function fieldSchema(field: FieldDef): z.ZodType {
+  const schema = strictFieldSchema(field);
+  // Blocks are never invented on a save, and the design is optional already.
+  if (field.kind === "blocks" || field.kind === "design") return schema;
+  return z.preprocess((value) => (value === undefined ? fieldDefault(field) : value), schema);
+}
+
+function strictFieldSchema(field: FieldDef): z.ZodType {
   switch (field.kind) {
     case "text":
     case "textarea":

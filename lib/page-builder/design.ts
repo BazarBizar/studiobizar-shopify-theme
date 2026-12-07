@@ -2,6 +2,11 @@ import { z } from "zod";
 
 import {
   ALIGNMENTS,
+  ANIMATIONS,
+  LEGACY_ANIMATIONS,
+  MAX_ANIMATION_MS,
+  MIN_ANIMATION_MS,
+  type AnimationEffect,
   CUSTOM_RATIO,
   FONTS,
   IMAGE_FOCUS,
@@ -107,6 +112,13 @@ export const designSchema = z.strictObject({
       focus: z.enum(IMAGE_FOCUS.filter((focus) => focus !== "center") as [string, ...string[]]).optional(),
       radius: z.number().int().min(0).max(120).optional(),
       zoom: z.boolean().optional(),
+    })
+    .optional(),
+  animation: z
+    .strictObject({
+      effect: z.enum([...Object.keys(ANIMATIONS), ...Object.keys(LEGACY_ANIMATIONS)] as [string, ...string[]]) as unknown as z.ZodType<AnimationEffect>,
+      duration: z.number().int().min(MIN_ANIMATION_MS).max(MAX_ANIMATION_MS).optional(),
+      delay: z.number().int().min(0).max(MAX_ANIMATION_MS).optional(),
     })
     .optional(),
   opacity: z.number().int().min(10).max(100).optional(),

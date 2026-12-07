@@ -83,14 +83,14 @@
               <div class="sb-prose mt-3" style="font-size: var(--fs-secondary);">{{ b.body }}</div>
             {%- endif -%}
             {%- if b.link_label != blank and b.link_url != blank -%}
-              <a href="{{ b.link_url }}" class="sb-underline text-button mt-5 uppercase">{{ b.link_label }}</a>
+              <a href="{{ b.link_url }}" data-sb-button="text" class="sb-underline text-button mt-5 uppercase">{{ b.link_label }}</a>
             {%- endif -%}
           </li>
         {%- endfor -%}
       </ul>
       {%- if s.button_label != blank and s.button_url != blank -%}
         <div data-sb-buttons class="mt-12 flex{% if s.heading_align == 'center' %} justify-center{% endif %}">
-          {%- render 'sb-button', label: s.button_label, href: s.button_url, variant: 'outline' -%}
+          {%- render 'sb-button', label: s.button_label, href: s.button_url, variant: s.button_style | default: 'outline' -%}
         </div>
       {%- endif -%}
     </div>
@@ -111,7 +111,8 @@
     {
       "type": "textarea",
       "id": "intro",
-      "label": "Intro"
+      "label": "Intro",
+      "info": "Optional — a few lines under the heading."
     },
     {
       "type": "text",
@@ -122,6 +123,26 @@
       "type": "url",
       "id": "button_url",
       "label": "Button under the columns link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "outline",
+          "label": "Outlined"
+        },
+        {
+          "value": "filled",
+          "label": "Filled"
+        },
+        {
+          "value": "text",
+          "label": "Underlined text"
+        }
+      ],
+      "default": "outline"
     },
     {
       "type": "header",
@@ -1264,6 +1285,186 @@
         }
       ],
       "default": "none"
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "select",
+      "id": "d_anim",
+      "label": "When it comes into view",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "fade-in",
+          "label": "Fade In",
+          "group": "Fade In"
+        },
+        {
+          "value": "fade-in-down",
+          "label": "Fade In Down",
+          "group": "Fade In"
+        },
+        {
+          "value": "fade-in-left",
+          "label": "Fade In Left",
+          "group": "Fade In"
+        },
+        {
+          "value": "fade-in-right",
+          "label": "Fade In Right",
+          "group": "Fade In"
+        },
+        {
+          "value": "fade-in-up",
+          "label": "Fade In Up",
+          "group": "Fade In"
+        },
+        {
+          "value": "zoom-in",
+          "label": "Zoom In",
+          "group": "Zoom In"
+        },
+        {
+          "value": "zoom-in-down",
+          "label": "Zoom In Down",
+          "group": "Zoom In"
+        },
+        {
+          "value": "zoom-in-left",
+          "label": "Zoom In Left",
+          "group": "Zoom In"
+        },
+        {
+          "value": "zoom-in-right",
+          "label": "Zoom In Right",
+          "group": "Zoom In"
+        },
+        {
+          "value": "zoom-in-up",
+          "label": "Zoom In Up",
+          "group": "Zoom In"
+        },
+        {
+          "value": "bounce-in",
+          "label": "Bounce In",
+          "group": "Bounce In"
+        },
+        {
+          "value": "bounce-in-down",
+          "label": "Bounce In Down",
+          "group": "Bounce In"
+        },
+        {
+          "value": "bounce-in-left",
+          "label": "Bounce In Left",
+          "group": "Bounce In"
+        },
+        {
+          "value": "bounce-in-right",
+          "label": "Bounce In Right",
+          "group": "Bounce In"
+        },
+        {
+          "value": "bounce-in-up",
+          "label": "Bounce In Up",
+          "group": "Bounce In"
+        },
+        {
+          "value": "slide-in-down",
+          "label": "Slide In Down",
+          "group": "Slide In"
+        },
+        {
+          "value": "slide-in-left",
+          "label": "Slide In Left",
+          "group": "Slide In"
+        },
+        {
+          "value": "slide-in-right",
+          "label": "Slide In Right",
+          "group": "Slide In"
+        },
+        {
+          "value": "slide-in-up",
+          "label": "Slide In Up",
+          "group": "Slide In"
+        },
+        {
+          "value": "rotate-in",
+          "label": "Rotate In",
+          "group": "Rotate In"
+        },
+        {
+          "value": "rotate-in-down-left",
+          "label": "Rotate In Down Left",
+          "group": "Rotate In"
+        },
+        {
+          "value": "rotate-in-down-right",
+          "label": "Rotate In Down Right",
+          "group": "Rotate In"
+        },
+        {
+          "value": "rotate-in-up-left",
+          "label": "Rotate In Up Left",
+          "group": "Rotate In"
+        },
+        {
+          "value": "rotate-in-up-right",
+          "label": "Rotate In Up Right",
+          "group": "Rotate In"
+        },
+        {
+          "value": "light-speed-in-left",
+          "label": "Light Speed In Left",
+          "group": "More"
+        },
+        {
+          "value": "light-speed-in-right",
+          "label": "Light Speed In Right",
+          "group": "More"
+        },
+        {
+          "value": "flip-in-x",
+          "label": "Flip In X",
+          "group": "More"
+        },
+        {
+          "value": "flip-in-y",
+          "label": "Flip In Y",
+          "group": "More"
+        },
+        {
+          "value": "roll-in",
+          "label": "Roll In",
+          "group": "More"
+        }
+      ],
+      "default": "fade-in-up",
+      "info": "Plays once, the first time the section is on screen. Visitors who prefer less motion see none."
+    },
+    {
+      "type": "number",
+      "id": "d_anim_duration",
+      "label": "How long it takes (ms)",
+      "placeholder": "Default",
+      "info": "Empty is 700."
+    },
+    {
+      "type": "number",
+      "id": "d_anim_delay",
+      "label": "Wait before it starts (ms)",
+      "placeholder": "Default",
+      "info": "Give neighbouring sections different waits and they arrive one after another."
+    },
+    {
+      "type": "header",
+      "content": "Shadow & size"
     },
     {
       "type": "number",

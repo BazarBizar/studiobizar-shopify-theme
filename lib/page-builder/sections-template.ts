@@ -1,4 +1,5 @@
 import { carouselViewFields } from "./carousel";
+import { buttonStyleField } from "./button-fields";
 import { defineSection } from "./define-section";
 import { block, blocks, color, number, richText, select, text, textarea, toggle } from "./fields";
 import { TEMPLATES } from "./template-kinds";
@@ -76,16 +77,7 @@ const mediaTextFields = ({ button }: { button: boolean }) =>
     ),
     ...(button
       ? ([
-          select(
-            "buttonStyle",
-            "Link style",
-            [
-              { value: "outline", label: "Outlined" },
-              { value: "solid", label: "Filled" },
-              { value: "text", label: "Underlined text" },
-            ],
-            LAYOUT,
-          ),
+          buttonStyleField("buttonStyle", "Link style", LAYOUT),
         ] as const)
       : ([] as const)),
   ] as const;
@@ -95,15 +87,7 @@ const viewAllFields = () =>
   [
     toggle("viewAll", "Show “view all”", { default: true }),
     text("viewAllLabel", "“View all” text", { max: 40, default: "view all", when: { field: "viewAll", is: [true] } }),
-    select(
-      "viewAllPlacement",
-      "“View all” position",
-      [
-        { value: "below", label: "Under the row" },
-        { value: "heading", label: "Beside the heading" },
-      ],
-      { ...LAYOUT, when: { field: "viewAll", is: [true] } },
-    ),
+    buttonStyleField("viewAllStyle", "“View all” style", { when: { field: "viewAll", is: [true] } }),
   ] as const;
 
 /* -------------------------------------------------------------------------- *

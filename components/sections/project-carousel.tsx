@@ -1,4 +1,5 @@
 import { ProjectCard } from "@/components/project/project-card";
+import type { ButtonVariant } from "@/components/ui/button";
 import { RowHeading, RowMore } from "@/components/sections/row-heading";
 import { Carousel } from "@/components/ui/carousel";
 import { Container } from "@/components/ui/container";
@@ -13,20 +14,24 @@ import type { ProjectCard as ProjectCardType } from "@/lib/shopify/entities";
  */
 export function ProjectCarousel({
   title,
+  intro,
+  align,
   projects,
   view,
   more,
 }: {
   title: string;
+  intro?: string;
+  align?: "left" | "center";
   projects: ProjectCardType[];
   view: CarouselView;
-  more?: { href: string; label: string };
+  more?: { href: string; label: string; variant?: ButtonVariant };
 }) {
   if (projects.length === 0) return null;
 
   return (
     <Container className="pb-section">
-      <RowHeading title={title} />
+      <RowHeading title={title} intro={intro} align={align} />
       <Carousel
         ariaLabel={title}
         slideClassName="w-[87%] sm:w-[calc(50%-0.3125rem)] lg:w-[calc(33.333%-0.42rem)]"
@@ -37,7 +42,7 @@ export function ProjectCarousel({
           <ProjectCard key={project.handle} project={project} view="m" />
         ))}
       </Carousel>
-      <RowMore href={more?.href} label={more?.label} />
+      <RowMore href={more?.href} label={more?.label} variant={more?.variant} />
     </Container>
   );
 }
