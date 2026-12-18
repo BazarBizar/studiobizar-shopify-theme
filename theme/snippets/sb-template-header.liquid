@@ -1,0 +1,18 @@
+{% comment %}
+  A template section's own heading and the optional Intro under it —
+  TemplateHeader in components/page-builder/renderers-template.tsx.
+
+  Accepts:
+    heading — text
+    intro   — plain text (a textarea setting); line breaks are kept
+    class   — the heading's size and alignment classes
+    color   — the heading's colour; blank: the section's text colour
+    align   — auto | left | center
+{% endcomment %}
+
+<header class="mb-[25px]">
+  <h2 class="{{ class }}"{% if color != blank %} style="color: {{ color }}"{% endif %}>{{ heading }}</h2>
+  {%- if intro != blank -%}
+    <p class="text-body mt-[25px] max-w-[35.5625rem] whitespace-pre-line{% if align == 'center' %} mx-auto text-center{% endif %}">{{ intro | escape }}</p>
+  {%- endif -%}
+</header>

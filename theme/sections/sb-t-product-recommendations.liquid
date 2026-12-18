@@ -57,6 +57,8 @@
         exclude: product.handle,
         view_all: view_all,
         view_all_label: s.view_all_label,
+      intro: s.intro,
+      heading_align: s.heading_align,
       view_all_style: s.view_all_style,
         per_desktop: s.per_desktop,
         per_tablet: s.per_tablet,
@@ -88,6 +90,12 @@
       "id": "title",
       "label": "Heading",
       "info": "Leave empty to use the wording under Settings → Site texts."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "info": "Optional — a few lines under the heading."
     },
     {
       "type": "checkbox",
@@ -124,6 +132,22 @@
     {
       "type": "header",
       "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "Heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Centre"
+        }
+      ],
+      "default": "left"
     },
     {
       "type": "select",

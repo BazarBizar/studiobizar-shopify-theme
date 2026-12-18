@@ -44,7 +44,7 @@ const LAYOUTS: Record<TemplateKind, { surface: PageSurface; parts: Part[] }> = {
     ],
   },
   project: {
-    surface: "black",
+    surface: "dark",
     parts: [
       { type: "project_hero" },
       { type: "project_details" },

@@ -10,6 +10,8 @@
     exclude        — a product handle to leave out (the product being viewed)
     view_all       — url for the "view all" link; blank: no link
     view_all_label — its text, default "view all"
+    intro          — plain text under the heading
+    heading_align  — left | center
     view_all_style — its look: outline | filled | text, default outline
     per_desktop, per_tablet, per_mobile — items across ("auto": as designed, 4 / 2.15 / 1.28)
     step           — how far one arrow moves: 1 | 2 | 3 | page
@@ -59,7 +61,7 @@
 
 {%- if count > 0 -%}
   <div class="sb-container pb-section"{% if look != blank %} {{ look }}{% endif %}>
-    <h2 class="text-h2 mb-8">{{ heading }}</h2>
+    {%- render 'sb-section-header', heading: heading, intro: intro, align: heading_align -%}
 
     <div data-sb-carousel data-sb-carousel-step="{{ step | escape }}" role="region" aria-roledescription="carousel" aria-label="{{ heading | escape }}">
       <div class="sb-track gap-[var(--sb-grid-gap)]" data-sb-carousel-track data-cv style="{{ cv_style | escape }}">

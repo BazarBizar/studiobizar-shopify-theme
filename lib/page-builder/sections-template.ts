@@ -1,4 +1,5 @@
 import { carouselViewFields } from "./carousel";
+import { introField, introFields } from "./text-fields";
 import { buttonStyleField } from "./button-fields";
 import { defineSection } from "./define-section";
 import { block, blocks, color, number, richText, select, text, textarea, toggle } from "./fields";
@@ -202,6 +203,7 @@ export const productCollection = defineSection({
   template: "product",
   fields: [
     text("title", "Heading", { help: SITE_TEXT }),
+    ...introFields(),
     number("limit", "How many", { min: 2, max: 24, default: 4, help: "The product being viewed is left out of the row." }),
     ...viewAllFields(),
     ...carouselViewFields(),
@@ -216,7 +218,7 @@ export const productRecommendations = defineSection({
   description: "Products like this one, in a scrolling row — Shopify's suggestions, else products of the same type.",
   category: "Product page",
   template: "product",
-  fields: [text("title", "Heading", { help: SITE_TEXT }), ...viewAllFields(), ...carouselViewFields(), ...cardFields({ columns: false })],
+  fields: [text("title", "Heading", { help: SITE_TEXT }), ...introFields(), ...viewAllFields(), ...carouselViewFields(), ...cardFields({ columns: false })],
 });
 
 /* -------------------------------------------------------------------------- *
@@ -334,7 +336,7 @@ export const collectionInContext = defineSection({
   description: "Projects the collection appears in, edge to edge in a scrolling row. Hidden when there are none.",
   category: "Collection page",
   template: "collection",
-  fields: [text("title", "Heading", { help: SITE_TEXT }), ...headingFields(), ...cardFields({ columns: false })],
+  fields: [text("title", "Heading", { help: SITE_TEXT }), introField(), ...headingFields(), ...cardFields({ columns: false })],
   universal: ["hideOn"],
   source: from(collectionItems.label, collectionItems.href),
 });
@@ -401,7 +403,7 @@ export const projectFeatured = defineSection({
   description: "The products used in the project, in a scrolling row. Hidden when none are chosen.",
   category: "Project page",
   template: "project",
-  fields: [text("title", "Heading", { help: SITE_TEXT }), ...viewAllFields(), ...carouselViewFields(), ...cardFields({ columns: false })],
+  fields: [text("title", "Heading", { help: SITE_TEXT }), ...introFields(), ...viewAllFields(), ...carouselViewFields(), ...cardFields({ columns: false })],
   source: from(projectItems.label, projectItems.href),
 });
 
@@ -413,6 +415,7 @@ export const projectOthers = defineSection({
   template: "project",
   fields: [
     text("title", "Heading", { help: SITE_TEXT }),
+    introField(),
     number("limit", "How many", { min: 1, max: 9, default: 3, help: "When the project has none chosen, this many of the newest others." }),
     ...headingFields(),
     ...cardFields({ columns: true }),
@@ -462,6 +465,7 @@ export const designerProducts = defineSection({
   template: "designer",
   fields: [
     text("title", "Heading", { help: "Leave empty for “Designed by” and the designer's name." }),
+    introField(),
     number("limit", "How many", { min: 1, max: 24, default: 8 }),
     ...headingFields(),
     ...cardFields({ columns: true }),
@@ -478,6 +482,7 @@ export const designerCollections = defineSection({
   template: "designer",
   fields: [
     text("title", "Heading", { help: "Leave empty for “Collections”." }),
+    introField(),
     ...headingFields(),
     ...collectionTextFields(),
     ...cardFields({ columns: true, names: false }),
@@ -494,6 +499,7 @@ export const designerProjects = defineSection({
   template: "designer",
   fields: [
     text("title", "Heading", { help: "Leave empty for “Projects”." }),
+    introField(),
     number("limit", "How many", { min: 1, max: 12, default: 6 }),
     ...headingFields(),
     ...cardFields({ columns: true }),

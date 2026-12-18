@@ -57,7 +57,7 @@
     {{ section.shopify_attributes }}
   >
     <div class="sb-container pb-section">
-      <h2 class="{{ title_class }} mb-8"{% if s.heading_color != blank %} style="color: {{ s.heading_color }}"{% endif %}>{{ heading }}</h2>
+      {%- render 'sb-template-header', heading: heading, intro: s.intro, class: title_class, color: s.heading_color, align: s.heading_align -%}
       {%- if look != blank -%}<div {{ look }}>{%- endif -%}
       <ul class="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">{{ cards }}</ul>
       {%- if look != blank -%}</div>{%- endif -%}
@@ -76,6 +76,12 @@
       "id": "title",
       "label": "Heading",
       "info": "Leave empty to use the wording under Settings → Site texts."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "info": "Optional — a few lines under the heading."
     },
     {
       "type": "range",

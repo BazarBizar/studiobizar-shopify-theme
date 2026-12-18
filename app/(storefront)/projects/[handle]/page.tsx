@@ -7,6 +7,7 @@ import { BuilderPage } from "@/components/page-builder/builder-page";
 import { ProductRail } from "@/components/product/product-rail";
 import { ProjectCard } from "@/components/project/project-card";
 import { ProjectGallery } from "@/components/project/project-gallery";
+import { SectionHeader } from "@/components/sections/landing/shared";
 import { Container } from "@/components/ui/container";
 import { GoBack } from "@/components/ui/go-back";
 import {
@@ -194,7 +195,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[hand
         // Figma: this band sits on the light ground (earth) with dark text, full-bleed.
         <section data-surface="light" className="bg-background text-foreground">
           <Container className="pt-12 pb-10">
-            <h2 className="text-h2 mb-8">{texts["project.others"]}</h2>
+            <SectionHeader title={texts["project.others"]} />
             <ul className="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {others.map((other) => (
                 <li key={other.handle}>

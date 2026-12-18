@@ -9,6 +9,7 @@ import { BuilderPage } from "@/components/page-builder/builder-page";
 import { ContactCta } from "@/components/sections/contact-cta";
 import { MediaText } from "@/components/sections/media-text";
 import { Carousel } from "@/components/ui/carousel";
+import { SectionHeader } from "@/components/sections/landing/shared";
 import { Container } from "@/components/ui/container";
 import { GoBack } from "@/components/ui/go-back";
 import { getCollection, getCollectionProducts, getPublishedTemplate, getSiteTexts } from "@/lib/shopify";
@@ -174,7 +175,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
       {inContext.length > 0 && (
         <section data-surface="blue" className="bg-background py-section text-foreground">
           <Container>
-            <h2 className="text-h2 mb-8">{texts["collection.inContext"]}</h2>
+            <SectionHeader title={texts["collection.inContext"]} />
           </Container>
 
           <Carousel ariaLabel={texts["collection.inContext"]} gap="none" slideClassName="w-full sm:w-1/2 lg:w-1/3">

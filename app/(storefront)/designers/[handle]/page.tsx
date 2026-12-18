@@ -8,6 +8,7 @@ import { PageShell } from "@/components/layout/page-shell";
 import { BuilderPage } from "@/components/page-builder/builder-page";
 import { ProductCardGrid } from "@/components/product/product-card-grid";
 import { ProjectCard } from "@/components/project/project-card";
+import { SectionHeader } from "@/components/sections/landing/shared";
 import { Container } from "@/components/ui/container";
 import { GoBack } from "@/components/ui/go-back";
 import { METAOBJECT_TYPES, getMetaobject, getProductsByDesigner, getProjectsByDesigner, getPublishedTemplate } from "@/lib/shopify";
@@ -158,7 +159,7 @@ export default async function DesignerPage({ params }: PageProps<"/designers/[ha
         // Figma: the designer's pieces sit on a light band (earth, dark text), full-bleed.
         <section data-surface="light" className="bg-background text-foreground">
           <Container className="pt-[34px] pb-10">
-            <h2 className="text-h2 mb-[25px]">Designed by {designer.name}</h2>
+            <SectionHeader title={`Designed by ${designer.name}`} />
             <ProductCardGrid products={products} />
           </Container>
         </section>
@@ -166,7 +167,7 @@ export default async function DesignerPage({ params }: PageProps<"/designers/[ha
 
       {collections.length > 0 && (
         <Container className="pb-section">
-          <h2 className="text-h2 mb-8">Collections</h2>
+          <SectionHeader title="Collections" />
           {/* The card was drawn for the light Collections page: its texts take this page's colours. */}
           <div className="[&_article_h2]:text-foreground [&_[data-byline]]:text-muted">
             <CollectionGrid collections={collections} />
@@ -176,7 +177,7 @@ export default async function DesignerPage({ params }: PageProps<"/designers/[ha
 
       {projects.length > 0 && (
         <Container className="pb-section">
-          <h2 className="text-h2 mb-8">Projects</h2>
+          <SectionHeader title="Projects" />
           <ul className="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <li key={project.handle}>
