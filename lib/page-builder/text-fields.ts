@@ -13,8 +13,12 @@ export const HEADING_ALIGN = [
 
 type When = { field: string; is: readonly (string | boolean)[] };
 
+/** The Intro alone — for the sections whose heading already has its own alignment control. */
+export const introField = (when?: When) =>
+  textarea("intro", "Intro", { max: 600, help: "Optional — a few lines under the heading.", ...(when ? { when } : {}) });
+
 export const introFields = (when?: When) =>
   [
-    textarea("intro", "Intro", { max: 600, help: "Optional — a few lines under the heading.", ...(when ? { when } : {}) }),
+    introField(when),
     select("headingAlign", "Heading alignment", HEADING_ALIGN, { group: "layout", ...(when ? { when } : {}) }),
   ] as const;

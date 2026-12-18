@@ -159,6 +159,34 @@ async function loadProductMain(context: RenderContext) {
   return { product: record.product, texts, details };
 }
 
+/**
+ * A template section's own heading: its size, colour and alignment (the section's Layout
+ * settings) and the optional Intro under it, spaced as every section header is
+ * (25px to the intro, 25px to the content).
+ */
+function TemplateHeader({
+  s,
+  title,
+}: {
+  s: { headingSize?: string; headingColor?: string; headingAlign?: string; intro?: string };
+  title: React.ReactNode;
+}) {
+  const look = headingLook(s, "text-h2");
+  const centred = s.headingAlign === "center";
+  return (
+    <header className="mb-[25px]">
+      <h2 className={look.className} style={look.style}>
+        {title}
+      </h2>
+      {s.intro?.trim() && (
+        <p className={`text-body mt-[25px] max-w-[35.5625rem] whitespace-pre-line${centred ? " mx-auto text-center" : ""}`}>
+          {s.intro}
+        </p>
+      )}
+    </header>
+  );
+}
+
 const productMain = renderer<"product_main", Awaited<ReturnType<typeof loadProductMain>>>({
   load: (_, context) => loadProductMain(context),
   render: (s, data) => {
@@ -390,6 +418,8 @@ const productCollection = renderer<"product_collection", Awaited<ReturnType<type
       <Look s={s}>
         <ProductRail
           title={pick(s.title, data.texts["product.collection"])}
+          intro={s.intro}
+          align={s.headingAlign}
           products={data.products}
           viewAllHref={s.viewAll ? `/collections/${data.collection.handle}` : undefined}
           viewAllLabel={pick(s.viewAllLabel, "view all")}
@@ -429,6 +459,8 @@ const productRecommendations = renderer<"product_recommendations", Awaited<Retur
       <Look s={s}>
         <ProductRail
           title={pick(s.title, data.texts["product.discover"])}
+          intro={s.intro}
+          align={s.headingAlign}
           products={data.products}
           viewAllHref={s.viewAll ? "/shop" : undefined}
           viewAllLabel={pick(s.viewAllLabel, "view all")}
@@ -589,9 +621,7 @@ const collectionInContext = renderer<"collection_in_context", Awaited<ReturnType
       // Full-bleed on charcoal-blue — edge to edge across the row.
       <section data-surface="blue" className="bg-background py-section text-foreground">
         <Container>
-          <h2 className={`${headingLook(s, "text-h2").className} mb-8`} style={headingLook(s, "text-h2").style}>
-            {title}
-          </h2>
+          <TemplateHeader s={s} title={title} />
         </Container>
         <Look s={s}>
         <Carousel ariaLabel={title} gap="none" slideClassName="w-full sm:w-1/2 lg:w-1/3">
@@ -651,9 +681,9 @@ const projectHero = renderer<"project_hero", null>({
 function MetaRow({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-secondary text-muted lowercase">{label}</dt>
+      <dt className="text-h4 uppercase">{label}</dt>
       {/* Collaborators arrive as a multi-line field; each credit gets its own line. */}
-      <dd className="text-secondary mt-1 whitespace-pre-line">{value}</dd>
+      <dd className="text-secondary mt-1 whitespace-pre-line italic">{value}</dd>
     </div>
   );
 }
@@ -728,6 +758,8 @@ const projectFeatured = renderer<"project_featured", Awaited<ReturnType<typeof l
       <Look s={s}>
         <ProductRail
           title={pick(s.title, data.texts["project.featured"])}
+          intro={s.intro}
+          align={s.headingAlign}
           products={data.products}
           viewAllHref={s.viewAll ? "/shop" : undefined}
           viewAllLabel={pick(s.viewAllLabel, "view all")}
@@ -767,9 +799,7 @@ const projectOthers = renderer<"project_others", Awaited<ReturnType<typeof loadP
     return (
       <section data-surface="light" className="bg-background text-foreground">
         <Container className="pt-12 pb-10">
-          <h2 className={`${headingLook(s, "text-h2").className} mb-8`} style={headingLook(s, "text-h2").style}>
-            {pick(s.title, data.texts["project.others"])}
-          </h2>
+          <TemplateHeader s={s} title={pick(s.title, data.texts["project.others"])} />
           <Look s={s}>
             <ul className="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {data.others.map((other) => (
@@ -871,9 +901,7 @@ const designerProducts = renderer<"designer_products", Awaited<ReturnType<typeof
     return (
       <section data-surface="light" className="bg-background text-foreground">
         <Container className="pt-[34px] pb-10">
-          <h2 className={`${headingLook(s, "text-h2").className} mb-[25px]`} style={headingLook(s, "text-h2").style}>
-            {pick(s.title, `Designed by ${data.designer.name}`)}
-          </h2>
+          <TemplateHeader s={s} title={pick(s.title, `Designed by ${data.designer.name}`)} />
           <Look s={s}>
             <ProductCardGrid products={data.products} />
           </Look>
@@ -891,9 +919,7 @@ const designerCollections = renderer<"designer_collections", Awaited<ReturnType<
     if (data.collections.length === 0) return <Absent preview={preview}>Their collections — no collection names this designer.</Absent>;
     return (
       <Container className="pb-section">
-        <h2 className={`${headingLook(s, "text-h2").className} mb-8`} style={headingLook(s, "text-h2").style}>
-          {pick(s.title, "Collections")}
-        </h2>
+        <TemplateHeader s={s} title={pick(s.title, "Collections")} />
         <Look s={s}>
           {/* The card was drawn for the light Collections page: its texts take this page's colours. */}
           <div className="[&_article_h2]:text-foreground [&_[data-byline]]:text-muted">
@@ -923,9 +949,7 @@ const designerProjects = renderer<"designer_projects", Awaited<ReturnType<typeof
       return <Absent preview={preview}>Projects with their pieces — no project lists one of this designer’s products yet.</Absent>;
     return (
       <Container className="pb-section">
-        <h2 className={`${headingLook(s, "text-h2").className} mb-8`} style={headingLook(s, "text-h2").style}>
-          {pick(s.title, "Projects")}
-        </h2>
+        <TemplateHeader s={s} title={pick(s.title, "Projects")} />
         <Look s={s}>
           <ul className="grid gap-grid-gap gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {data.projects.map((project) => (

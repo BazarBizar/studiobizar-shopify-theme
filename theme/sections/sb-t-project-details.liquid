@@ -35,19 +35,19 @@
   {%- capture credits -%}
     {%- if s.show_credits -%}
       {%- if project.location != blank -%}
-        <div><dt class="text-secondary text-muted lowercase">{{ 'project.location' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line">{{ project.location }}</dd></div>
+        <div><dt class="text-h4 uppercase">{{ 'project.location' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line italic">{{ project.location }}</dd></div>
       {%- endif -%}
       {%- if project.year != blank -%}
-        <div><dt class="text-secondary text-muted lowercase">{{ 'project.year' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line">{{ project.year }}</dd></div>
+        <div><dt class="text-h4 uppercase">{{ 'project.year' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line italic">{{ project.year }}</dd></div>
       {%- endif -%}
       {%- if project.creative_lead != blank -%}
-        <div><dt class="text-secondary text-muted lowercase">{{ 'project.creative_lead' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line">{{ project.creative_lead }}</dd></div>
+        <div><dt class="text-h4 uppercase">{{ 'project.creative_lead' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line italic">{{ project.creative_lead }}</dd></div>
       {%- endif -%}
       {%- if project.collaborators != blank -%}
-        <div><dt class="text-secondary text-muted lowercase">{{ 'project.collaborators' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line">{{ project.collaborators }}</dd></div>
+        <div><dt class="text-h4 uppercase">{{ 'project.collaborators' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line italic">{{ project.collaborators }}</dd></div>
       {%- endif -%}
       {%- if project.photography != blank -%}
-        <div><dt class="text-secondary text-muted lowercase">{{ 'project.photography' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line">{{ project.photography }}</dd></div>
+        <div><dt class="text-h4 uppercase">{{ 'project.photography' | t }}</dt><dd class="text-secondary mt-1 whitespace-pre-line italic">{{ project.photography }}</dd></div>
       {%- endif -%}
     {%- endif -%}
   {%- endcapture -%}

@@ -53,7 +53,7 @@
     {{ section.shopify_attributes }}
   >
     <div class="sb-container pb-section">
-      <h2 class="{{ title_class }} mb-8"{% if s.heading_color != blank %} style="color: {{ s.heading_color }}"{% endif %}>{{ heading }}</h2>
+      {%- render 'sb-template-header', heading: heading, intro: s.intro, class: title_class, color: s.heading_color, align: s.heading_align -%}
       {%- if look != blank -%}<div {{ look }}>{%- endif -%}
       <ul class="sb-grid-4">{{ cards }}</ul>
       {%- if look != blank -%}</div>{%- endif -%}
@@ -72,6 +72,12 @@
       "id": "title",
       "label": "Heading",
       "info": "Leave empty for “Designed by” and the designer's name."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "info": "Optional — a few lines under the heading."
     },
     {
       "type": "range",
